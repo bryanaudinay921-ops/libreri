@@ -1,3 +1,72 @@
+-- TES INFOS : remplis seulement cette partie
+local LANG = game:GetService("LocalizationService").RobloxLocaleId:lower()
+local function L(t)
+	return t[LANG] or t[LANG:sub(1, 2)] or t.en
+end
+
+local NOIR_CONFIG = {
+	Icon = "83579988776081",                 -- ID de ton image ou decal, ex. "1234567890"
+	Discord = "https://discord.gg/bGkA7Sbzae",              -- ex. "https://discord.gg/moncode"
+	YouTube = "https://www.youtube.com/@ZNRHB",              -- lien de ta chaîne
+	YouTubeNom = L({
+		en = "My YouTube channel", fr = "Ma chaîne YouTube", es = "Mi canal de YouTube",
+		pt = "Meu canal do YouTube", de = "Mein YouTube-Kanal", it = "Il mio canale YouTube",
+		ru = "Мой YouTube-канал", pl = "Mój kanał YouTube", tr = "YouTube kanalım",
+		ar = "قناتي على يوتيوب", id = "Channel YouTube saya", th = "ช่อง YouTube ของฉัน",
+		vi = "Kênh YouTube của tôi", ja = "私のYouTubeチャンネル", ko = "내 YouTube 채널",
+		["zh-cn"] = "我的YouTube频道", ["zh-tw"] = "我的YouTube頻道",
+	}),
+	YouTubeDescription = L({
+		en = "Click to copy the link and subscribe!",
+		fr = "Clique pour copier le lien et abonne-toi !",
+		es = "¡Haz clic para copiar el enlace y suscríbete!",
+		pt = "Clique para copiar o link e se inscreva!",
+		de = "Klicke, um den Link zu kopieren, und abonniere!",
+		it = "Clicca per copiare il link e iscriviti!",
+		ru = "Нажми, чтобы скопировать ссылку, и подпишись!",
+		pl = "Kliknij, aby skopiować link, i zasubskrybuj!",
+		tr = "Bağlantıyı kopyalamak için tıkla ve abone ol!",
+		ar = "انقر لنسخ الرابط واشترك!",
+		id = "Klik untuk menyalin tautan dan subscribe!",
+		th = "คลิกเพื่อคัดลอกลิงก์ แล้วกดติดตามเลย!",
+		vi = "Nhấn để sao chép liên kết và đăng ký kênh!",
+		ja = "クリックしてリンクをコピーし、チャンネル登録してね！",
+		ko = "클릭해서 링크를 복사하고 구독하세요!",
+		["zh-cn"] = "点击复制链接并订阅！",
+		["zh-tw"] = "點擊複製連結並訂閱！",
+	}),
+	Site = "https://znrxhb.store",                 -- ex. "https://mon-site.fr"
+	SiteNom = L({
+		en = "ZNRXHB Website", fr = "Site ZNRXHB", es = "Sitio ZNRXHB",
+		pt = "Site ZNRXHB", de = "ZNRXHB-Website", it = "Sito ZNRXHB",
+		ru = "Сайт ZNRXHB", pl = "Strona ZNRXHB", tr = "ZNRXHB Sitesi",
+		ar = "موقع ZNRXHB", id = "Situs ZNRXHB", th = "เว็บไซต์ ZNRXHB",
+		vi = "Trang web ZNRXHB", ja = "ZNRXHBサイト", ko = "ZNRXHB 사이트",
+		["zh-cn"] = "ZNRXHB网站", ["zh-tw"] = "ZNRXHB網站",
+	}),
+	SiteDescription = L({
+		en = "Come and discover the ZNRXHB website",
+		fr = "Viens découvrir le site ZNRXHB",
+		es = "Ven a descubrir el sitio web de ZNRXHB",
+		pt = "Venha conhecer o site ZNRXHB",
+		de = "Entdecke die ZNRXHB-Website",
+		it = "Vieni a scoprire il sito ZNRXHB",
+		ru = "Загляни на сайт ZNRXHB",
+		pl = "Odkryj stronę ZNRXHB",
+		tr = "Gel, ZNRXHB sitesini keşfet",
+		ar = "تعال واكتشف موقع ZNRXHB",
+		id = "Ayo jelajahi situs ZNRXHB",
+		th = "มาสำรวจเว็บไซต์ ZNRXHB กัน",
+		vi = "Hãy khám phá trang web ZNRXHB",
+		ja = "ZNRXHBのサイトをチェックしよう",
+		ko = "ZNRXHB 사이트를 구경해 보세요",
+		["zh-cn"] = "快来看看ZNRXHB网站",
+		["zh-tw"] = "快來看看ZNRXHB網站",
+	}),
+	SiteImages = {},           -- aperçus, ex. { "111111", "222222" }
+	AntiAFK = false,           -- true = activé dès le lancement
+}
+
 --[[
 	NoirUI — bibliothèque d'interface sombre, open source (licence MIT)
 	Compatible Roblox Studio (LocalScript / ModuleScript) et exécuteurs.
@@ -1275,6 +1344,484 @@ end
 function Library:Notify(n)
 	local w = Library.Windows[#Library.Windows]
 	if w then w:Notify(n) end
+end
+
+---------------------------------------------------------------------
+-- AJOUTS NOIRUI
+---------------------------------------------------------------------
+do
+	local CFG = NOIR_CONFIG or {}
+	local ENV = (getgenv and getgenv()) or shared
+	ENV.NoirUI_Live = ENV.NoirUI_Live or {}
+	local threads = setmetatable({}, { __mode = "k" })
+
+	-- chaque callback est suivi, pour pouvoir l'arrêter à la fermeture
+	safe = function(fn, ...)
+		if type(fn) ~= "function" then return end
+		local args = table.pack(...)
+		local th = task.spawn(function()
+			local ok, err = pcall(fn, table.unpack(args, 1, args.n))
+			if not ok then warn("[NoirUI] " .. tostring(err)) end
+		end)
+		threads[th] = true
+	end
+
+	-- un simple numéro marche, que ce soit un ID d'image ou de decal
+	local baseResolve = resolveImage
+	resolveImage = function(v)
+		local s = tostring(v or "")
+		if s:match("^%d+$") then return "rbxthumb://type=Asset&id=" .. s .. "&w=420&h=420" end
+		return baseResolve(v)
+	end
+
+	local function readJSON(name)
+		if not (isfile and readfile) then return nil end
+		local ok, d = pcall(function()
+			if isfile(name) then return HttpService:JSONDecode(readfile(name)) end
+		end)
+		if ok and type(d) == "table" then return d end
+	end
+	local function writeJSON(name, d)
+		if writefile then pcall(function() writefile(name, HttpService:JSONEncode(d)) end) end
+	end
+
+	-- RÉGLAGES : si tu changes une valeur dans le script, c'est le script qui gagne
+	local KEYS = { accent = "Accent", corners = "Corners", buttons = "Buttons", toggles = "Toggles",
+		sliders = "Sliders", side = "Side", opacity = "Opacity", toggleKey = "ToggleKey" }
+	local function syncScript(o, file)
+		local saved, base = readJSON(file), readJSON(file .. ".base")
+		local now = {}
+		for k, opt in pairs(KEYS) do
+			now[k] = tostring(o[opt])
+			if saved then
+				local changed
+				if base then changed = base[k] ~= now[k] else changed = o[opt] ~= nil end
+				if changed then saved[k] = nil end
+			end
+		end
+		if saved then writeJSON(file, saved) end
+		writeJSON(file .. ".base", now)
+	end
+
+	local function copy(win, text)
+		local f = setclipboard or toclipboard
+		if f and pcall(f, text) then
+			win:Notify({ Title = "Lien copié", Text = text })
+		else
+			win:Notify({ Title = "Voici le lien", Text = text, Duration = 10 })
+		end
+	end
+
+	-----------------------------------------------------------------
+	-- Cartes Discord et YouTube
+	-----------------------------------------------------------------
+	local function card(tab, h)
+		tab._n = tab._n + 1
+		local c = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.new(1, 0, 0, h),
+			BackgroundColor3 = K.item, BorderSizePixel = 0, LayoutOrder = tab._n }, tab._c)
+		new("UICorner", { CornerRadius = UDim.new(0, 12) }, c)
+		stroke(c, K.line, 1, 0.92)
+		return c
+	end
+
+	local function youtubeCard(win, tab, url)
+		local c = card(tab, 68)
+		local logo = new("Frame", { Position = UDim2.fromOffset(12, 17), Size = UDim2.fromOffset(48, 34),
+			BackgroundColor3 = Color3.fromRGB(255, 0, 0), BorderSizePixel = 0 }, c)
+		new("UICorner", { CornerRadius = UDim.new(0, 9) }, logo)
+		lbl(logo, "▶", 16, K.white, FONTB, { Size = UDim2.fromScale(1, 1), TextXAlignment = CENTER })
+		lbl(c, CFG.YouTubeNom or "Ma chaîne YouTube", 14, K.text, FONTB, { Position = UDim2.fromOffset(72, 14), Size = UDim2.new(1, -84, 0, 20) })
+		lbl(c, CFG.YouTubeDescription or "Clique pour copier le lien", 11, K.sub, FONT, { Position = UDim2.fromOffset(72, 36), Size = UDim2.new(1, -84, 0, 18), TextTruncate = Enum.TextTruncate.AtEnd })
+		c.MouseButton1Click:Connect(function() copy(win, url) end)
+	end
+
+	local function download(url, file)
+		if not (writefile and (getcustomasset or getsynasset)) then return "" end
+		local ok = pcall(function() writefile(file, game:HttpGet(url)) end)
+		return ok and resolveImage(file) or ""
+	end
+
+	local function discordCard(win, tab, link)
+		local code = link:match("discord%.gg/([%w%-]+)") or link:match("invite/([%w%-]+)") or link
+		local url = "https://discord.gg/" .. code
+		local c = card(tab, 150)
+		local banner = new("ImageLabel", { Size = UDim2.new(1, 0, 0, 78), BackgroundColor3 = Color3.fromRGB(88, 101, 242),
+			BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop }, c)
+		new("UICorner", { CornerRadius = UDim.new(0, 12) }, banner)
+		local icon = new("ImageLabel", { Position = UDim2.fromOffset(12, 54), Size = UDim2.fromOffset(48, 48),
+			BackgroundColor3 = K.track, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop, ZIndex = 2 }, c)
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, icon)
+		stroke(icon, K.item, 3, 0)
+		local name = lbl(c, "Serveur Discord", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 108), Size = UDim2.new(1, -24, 0, 18) })
+		local info = lbl(c, "Clique pour copier l'invitation", 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 128), Size = UDim2.new(1, -24, 0, 16) })
+		c.MouseButton1Click:Connect(function() copy(win, url) end)
+		if RunService:IsStudio() then return end -- Studio ne peut pas interroger Discord
+		safe(function()
+			local data = HttpService:JSONDecode(game:HttpGet("https://discord.com/api/v9/invites/" .. code .. "?with_counts=true"))
+			local g = data.guild
+			if not (win.Alive and g) then return end
+			name.Text = g.name
+			info.Text = (data.approximate_presence_count or 0) .. " en ligne, " .. (data.approximate_member_count or 0) .. " membres. Clique pour copier."
+			local cdn = "https://cdn.discordapp.com/"
+			if type(g.icon) == "string" then
+				icon.Image = download(cdn .. "icons/" .. g.id .. "/" .. g.icon .. ".png?size=128", "noir_dc_" .. g.id .. "_icon.png")
+			end
+			local kind, hash = "banners/", g.banner
+			if type(hash) ~= "string" then kind, hash = "splashes/", g.splash end
+			if type(hash) == "string" then
+				banner.Image = download(cdn .. kind .. g.id .. "/" .. hash .. ".png?size=512", "noir_dc_" .. g.id .. "_banner.png")
+			end
+		end)
+	end
+
+	-----------------------------------------------------------------
+	-- Fêtes de l'année (se calculent toutes seules chaque année)
+	-----------------------------------------------------------------
+	local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
+	local function theme(msg, w, h, r, colors, turn) return { msg = msg, w = w, h = h, r = r, colors = colors, turn = turn } end
+	local NOEL = theme("Joyeux Noël !", 7, 10, 1, { rgb(230, 57, 70), rgb(46, 204, 113), rgb(255, 209, 102) })
+	local AN = theme("Bonne année !", 7, 7, 0, { rgb(255, 215, 90), rgb(255, 255, 255), rgb(120, 170, 255) }, 45)
+	local VALENTIN = theme("Joyeuse Saint-Valentin !", 9, 9, 0.5, { rgb(255, 60, 110), rgb(255, 160, 190) }, 45)
+	local CARNAVAL = theme("Bon Carnaval !", 8, 8, 0, { rgb(255, 64, 129), rgb(255, 214, 0), rgb(0, 200, 255), rgb(105, 240, 120) }, 45)
+	local PAQUES = theme("Joyeuses Pâques !", 8, 11, 1, { rgb(255, 180, 210), rgb(180, 230, 160), rgb(255, 235, 150) })
+	local MUSIQUE = theme("Bonne fête de la musique !", 6, 12, 0.5, { rgb(170, 110, 255), rgb(0, 210, 210) })
+	local JUILLET = theme("Bon 14 Juillet !", 8, 8, 1, { rgb(0, 85, 200), rgb(255, 255, 255), rgb(235, 40, 50) })
+	local HALLOWEEN = theme("Joyeux Halloween !", 10, 9, 1, { rgb(255, 122, 0), rgb(150, 80, 220) })
+
+	-- Pâques change de date chaque année : ce calcul la retrouve
+	local function easter(y)
+		local a, b, c = y % 19, math.floor(y / 100), y % 100
+		local h = (19 * a + b - math.floor(b / 4) - math.floor((b - math.floor((b + 8) / 25) + 1) / 3) + 15) % 30
+		local l = (32 + 2 * (b % 4) + 2 * math.floor(c / 4) - h - c % 4) % 7
+		local m = math.floor((a + 11 * h + 22 * l) / 451)
+		local n = h + l - 7 * m + 114
+		return os.time({ year = y, month = math.floor(n / 31), day = n % 31 + 1, hour = 12 })
+	end
+
+	local function season()
+		local d = os.date("*t")
+		local md = d.month * 100 + d.day -- ex. 1225 = 25 décembre
+		local diff = math.floor((os.time({ year = d.year, month = d.month, day = d.day, hour = 12 }) - easter(d.year)) / 86400 + 0.5)
+		if md >= 1201 and md <= 1226 then return NOEL end
+		if md >= 1227 or md <= 103 then return AN end
+		if md >= 210 and md <= 214 then return VALENTIN end
+		if diff >= -54 and diff <= -46 then return CARNAVAL end -- jusqu'au mercredi des Cendres
+		if diff >= -7 and diff <= 1 then return PAQUES end
+		if md >= 619 and md <= 621 then return MUSIQUE end
+		if md >= 710 and md <= 714 then return JUILLET end
+		if md >= 1024 and md <= 1031 then return HALLOWEEN end
+	end
+
+	-----------------------------------------------------------------
+	-- Carte du site web, avec aperçus et animation au clic
+	-----------------------------------------------------------------
+	local function siteCard(win, tab, url)
+		local c = card(tab, 196)
+		local sc = new("UIScale", {}, c)
+		c.ClipsDescendants = true
+		local border = c:FindFirstChildOfClass("UIStroke")
+		border.Color, border.Transparency, border.Thickness = K.white, 0.2, 1.5
+		local g = new("UIGradient", { Rotation = 30 }, border)
+		local a = SWI[win.Theme.accent]
+		g.Color = ColorSequence.new(hex(a[2]), hex(a[3]))
+
+		local images = {}
+		for _, v in ipairs(CFG.SiteImages or {}) do
+			local n = tostring(v)
+			images[#images + 1] = n:match("^%d+$") and ("rbxthumb://type=Asset&id=" .. n .. "&w=768&h=432") or resolveImage(n)
+		end
+		local shot = new("ImageLabel", { Position = UDim2.fromOffset(6, 6), Size = UDim2.new(1, -12, 0, 130),
+			BackgroundColor3 = K.track, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop, Image = images[1] or "" }, c)
+		new("UICorner", { CornerRadius = UDim.new(0, 9) }, shot)
+
+		lbl(c, CFG.SiteNom or "Mon site", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 144), Size = UDim2.new(1, -130, 0, 20) })
+		lbl(c, CFG.SiteDescription or url, 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 166), Size = UDim2.new(1, -130, 0, 18), TextTruncate = Enum.TextTruncate.AtEnd })
+		local pill = new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 149), Size = UDim2.fromOffset(104, 30),
+			BackgroundColor3 = K.white, BorderSizePixel = 0 }, c)
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, pill)
+		local pg = new("UIGradient", { Color = g.Color }, pill)
+		local action = lbl(pill, "Visiter", 12, K.dark, FONTB, { Size = UDim2.fromScale(1, 1), TextXAlignment = CENTER })
+
+		c.MouseEnter:Connect(function() tween(sc, 0.15, { Scale = 1.015 }) end)
+		c.MouseLeave:Connect(function() tween(sc, 0.15, { Scale = 1 }) end)
+		local busy = false
+		c.MouseButton1Click:Connect(function()
+			if busy then return end
+			busy = true
+			sc.Scale = 0.95
+			tween(sc, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+			local wave = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -62, 0, 164),
+				Size = UDim2.fromOffset(0, 0), BackgroundColor3 = K.white, BackgroundTransparency = 0.6, BorderSizePixel = 0, ZIndex = 5 }, c)
+			new("UICorner", { CornerRadius = UDim.new(1, 0) }, wave)
+			tween(wave, 0.6, { Size = UDim2.fromOffset(900, 900), BackgroundTransparency = 1 })
+			action.Text = "Lien copié !"
+			copy(win, url)
+			task.delay(1.5, function()
+				wave:Destroy()
+				action.Text = "Visiter"
+				busy = false
+			end)
+		end)
+
+		-- diaporama (en pause quand la page n'est pas affichée)
+		if #images > 1 then
+			local i = 1
+			win:Loop(4, function()
+				if not (tab.Page.Visible and win.Gui.Window.Visible) then return end
+				i = i % #images + 1
+				tween(shot, 0.25, { ImageTransparency = 1 })
+				task.wait(0.25)
+				shot.Image = images[i]
+				tween(shot, 0.25, { ImageTransparency = 0 })
+			end)
+		end
+	end
+
+	-----------------------------------------------------------------
+	-- Nouvelle CreateWindow (appelle l'ancienne puis ajoute le reste)
+	-----------------------------------------------------------------
+	local baseCreate = Library.CreateWindow
+	function Library:CreateWindow(userOptions)
+		local o = {}
+		for k, v in pairs(userOptions or {}) do o[k] = v end
+		local id = o.Id or "NoirUI"
+		if ENV.NoirUI_Live[id] then pcall(function() ENV.NoirUI_Live[id]:Destroy() end) end
+
+		if o.Icon == nil then o.Icon = CFG.Icon end
+		if o.Icon == false then o.Icon = nil end
+		local key = "NoirUI_" .. ((o.Title or "Noir UI"):gsub("[^%w]", ""))
+		if o.SaveTheme ~= false then syncScript(o, key .. ".json") end
+		local X = readJSON(key .. "_extra.json") or {}
+		local function save() writeJSON(key .. "_extra.json", X) end
+		local sizeBase = tostring(o.Width) .. "x" .. tostring(o.Height)
+		if X.sizeBase == sizeBase and X.w then o.Width, o.Height = X.w, X.h end
+		X.sizeBase = sizeBase
+
+		local win = baseCreate(self, o)
+		ENV.NoirUI_Live[id] = win
+		win.Alive = true
+		local main, gui = win.Gui.Window, win.Gui
+		local conns, closers, actives = {}, {}, {}
+		function win:Connect(sig, fn) local c = sig:Connect(fn) conns[#conns + 1] = c return c end
+		function win:OnClose(fn) closers[#closers + 1] = fn end
+		function win:Loop(delayTime, fn)
+			safe(function()
+				while win.Alive do
+					fn()
+					task.wait(delayTime)
+				end
+			end)
+		end
+
+		-- arrêt complet : croix, "Unload UI" ou relance du script
+		local baseDestroy, baseNotify = win.Destroy, win.Notify
+		function win:Notify(n) if win.Alive then baseNotify(self, n) end end
+		function win:Destroy()
+			if not win.Alive then return end
+			win.Alive = false
+			save()
+			for th in pairs(threads) do
+				if th ~= coroutine.running() then pcall(task.cancel, th) end
+			end
+			for _, a in ipairs(actives) do
+				if a.obj:Get() and a.cb then task.spawn(a.cb, false) end
+			end
+			for _, fn in ipairs(closers) do task.spawn(fn) end
+			for _, c in ipairs(conns) do c:Disconnect() end
+			if ENV.NoirUI_Live[id] == win then ENV.NoirUI_Live[id] = nil end
+			baseDestroy(self)
+		end
+
+		-- on retient les interrupteurs de ton script pour les éteindre à la fermeture
+		local function watch(container)
+			for _, m in ipairs({ "AddToggle", "AddCheckbox", "AddBox" }) do
+				local base = container[m]
+				container[m] = function(s, o2)
+					local obj = base(s, o2)
+					if m ~= "AddBox" or o2.Switch ~= false then
+						actives[#actives + 1] = { obj = obj, cb = o2.Callback }
+					end
+					if m == "AddBox" then watch(obj) end
+					return obj
+				end
+			end
+		end
+		local baseTab = win.AddTab
+		function win:AddTab(...)
+			local tab = baseTab(self, ...)
+			watch(tab)
+			return tab
+		end
+
+		local bar = main.TitleBar
+		for _, b in ipairs(bar:GetChildren()) do
+			if b:IsA("TextButton") and b:FindFirstChild("Icon_x") then
+				win:Connect(b.MouseButton1Click, function() win:Destroy() end)
+			end
+		end
+
+		-- icône plus grande et ronde, qui remplit tout le rond
+		local function round(img, size, pos)
+			if not img then return end
+			img.Size, img.ScaleType = size, Enum.ScaleType.Crop
+			if pos then img.Position = pos end
+			new("UICorner", { CornerRadius = UDim.new(1, 0) }, img)
+		end
+		round(bar:FindFirstChildOfClass("ImageLabel"), UDim2.fromOffset(32, 32), UDim2.fromOffset(8, 4))
+		round(gui.Bubble:FindFirstChildOfClass("ImageLabel"), UDim2.fromScale(1, 1))
+
+		-- fond
+		local bg = X.bg or { 11, 11, 15 }
+		local function paintBg() main.BackgroundColor3 = Color3.fromRGB(bg[1], bg[2], bg[3]) end
+		paintBg()
+
+		-- contour
+		local line = main:FindFirstChildOfClass("UIStroke")
+		local grad = new("UIGradient", { Enabled = false }, line)
+		local function paintLine()
+			local style = X.outline or "Discret"
+			local s = SWI[win.Theme.accent]
+			grad.Color = ColorSequence.new(hex(s[2]), hex(s[3]))
+			grad.Enabled = style == "Accent"
+			line.Color = K.white
+			line.Thickness = X.thickness or 1
+			line.Transparency = (style == "Aucun" and 1) or (style == "Accent" and 0) or 0.9
+		end
+		paintLine()
+		local baseStyle = win.SetStyle
+		function win:SetStyle(t) baseStyle(self, t) paintLine() end
+
+		-- police
+		local FONTS = { "Gotham", "FredokaOne", "Cartoon", "Arcade", "SciFi", "Antique", "Code", "Bangers", "PermanentMarker", "Creepster" }
+		local function setFont(d)
+			if X.font and (d:IsA("TextLabel") or d:IsA("TextButton") or d:IsA("TextBox")) then
+				pcall(function()
+					d.FontFace = Font.new(Font.fromEnum(Enum.Font[X.font]).Family, d.FontFace.Weight)
+				end)
+			end
+		end
+		local function allFonts() for _, d in ipairs(gui:GetDescendants()) do setFont(d) end end
+		win:Connect(gui.DescendantAdded, setFont)
+
+		-- décorations : seulement pendant les fêtes, ne bloquent aucun clic
+		local garland, current
+		local decoOn = X.deco ~= false
+		local function decorate()
+			local theme = decoOn and season() or nil
+			if theme == current then return end
+			current = theme
+			if garland then garland:Destroy() garland = nil end
+			if not theme then return end
+			local folder = new("Frame", { Size = UDim2.new(1, 0, 0, 12), Position = UDim2.fromOffset(0, -6), BackgroundTransparency = 1, ZIndex = 50 }, main)
+			garland = folder
+			local bulbs = {}
+			for i = 1, 16 do
+				local b = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new((i - 0.5) / 16, 0, 0, (i % 2) * 3),
+					Size = UDim2.fromOffset(theme.w, theme.h), Rotation = theme.turn or 0,
+					BackgroundColor3 = theme.colors[(i - 1) % #theme.colors + 1], BorderSizePixel = 0, ZIndex = 50 }, folder)
+				new("UICorner", { CornerRadius = UDim.new(theme.r, 0) }, b)
+				bulbs[i] = b
+			end
+			win:Notify({ Title = theme.msg })
+			safe(function()
+				local step = 0
+				while win.Alive and folder.Parent do
+					step = step + 1
+					for i, b in ipairs(bulbs) do b.BackgroundTransparency = ((i + step) % 2 == 0) and 0 or 0.45 end
+					task.wait(0.9)
+				end
+			end)
+		end
+		win:Loop(60, decorate)
+
+		-- anti-AFK
+		local afk
+		local function setAfk(on)
+			if afk then afk:Disconnect() afk = nil end
+			if not on then return end
+			afk = win:Connect(lp.Idled, function()
+				pcall(function()
+					local vu = game:GetService("VirtualUser")
+					vu:CaptureController()
+					vu:ClickButton2(Vector2.new())
+				end)
+			end)
+		end
+		local afkOn = X.afk
+		if afkOn == nil then afkOn = CFG.AntiAFK == true end
+		setAfk(afkOn)
+
+		-- taille retenue après redimensionnement
+		local lastSize, dirty = main.Size, false
+		win:Connect(UIS.InputEnded, function(i)
+			if not isPointer(i) then return end
+			if dirty then dirty = false save() end
+			if main.Size == lastSize then return end
+			local v, s = workspace.CurrentCamera.ViewportSize, main.Size
+			if s.X.Offset < v.X - 30 and s.Y.Offset > 100 then
+				lastSize, X.w, X.h = s, s.X.Offset, s.Y.Offset
+				save()
+			end
+		end)
+
+		-- PARAMÈTRES en plus (l'icône et le titre n'y sont pas)
+		local s = win.SettingsTab
+		if s then
+			s:AddSection("Fond")
+			local sliders = {}
+			for i, n in ipairs({ "Rouge", "Vert", "Bleu" }) do
+				sliders[i] = s:AddSlider({ Text = n, Min = 0, Max = 255, Default = bg[i], Callback = function(v)
+					bg = { bg[1], bg[2], bg[3] }
+					bg[i] = v
+					X.bg, dirty = bg, true
+					paintBg()
+				end })
+			end
+			X.colors = X.colors or {}
+			local function names()
+				local t = {}
+				for i, c in ipairs(X.colors) do t[i] = i .. ". " .. c[1] .. ", " .. c[2] .. ", " .. c[3] end
+				return t
+			end
+			local mine
+			s:AddButton({ Text = "Enregistrer cette couleur", Callback = function()
+				X.colors[#X.colors + 1] = { bg[1], bg[2], bg[3] }
+				save()
+				mine:Refresh(names())
+			end })
+			mine = s:AddDropdown({ Text = "Mes couleurs", Options = names(), Callback = function(v)
+				local c = X.colors[tonumber(tostring(v):match("^%d+")) or 0]
+				if not c then return end
+				for i = 1, 3 do sliders[i]:Set(c[i]) end
+				save()
+			end })
+			s:AddSection("Contour et texte")
+			s:AddDropdown({ Text = "Contour", Options = { "Discret", "Accent", "Aucun" }, Default = X.outline or "Discret",
+				Callback = function(v) X.outline = v paintLine() save() end })
+			s:AddSlider({ Text = "Épaisseur du contour", Min = 1, Max = 6, Default = X.thickness or 1,
+				Callback = function(v) X.thickness, dirty = v, true paintLine() end })
+			s:AddDropdown({ Text = "Police d'écriture", Options = FONTS, Default = X.font or "Gotham",
+				Callback = function(v) X.font = v allFonts() save() end })
+			s:AddSection("Extras")
+			s:AddToggle({ Text = "Décorations de fête", Default = decoOn,
+				Callback = function(v) X.deco, decoOn = v, v decorate() save() end })
+			s:AddToggle({ Text = "Anti-AFK", Default = afkOn, Callback = function(v) X.afk = v setAfk(v) save() end })
+			s:AddButton({ Text = "Réduire en bulle", Callback = function() win:SetVisible(false) end })
+		end
+
+		-- PAGE D'ACCUEIL automatique
+		if o.Home ~= false then
+			local home = win:AddTab("Accueil")
+			home.Button.LayoutOrder = -1
+			home:AddSection("Mes liens")
+			if CFG.Site and CFG.Site ~= "" then siteCard(win, home, CFG.Site) end
+			if CFG.Discord and CFG.Discord ~= "" then discordCard(win, home, CFG.Discord) end
+			if CFG.YouTube and CFG.YouTube ~= "" then youtubeCard(win, home, CFG.YouTube) end
+			home:Select()
+		end
+		allFonts()
+		return win
+	end
 end
 
 return Library
