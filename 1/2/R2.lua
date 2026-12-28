@@ -35,6 +35,8 @@ local NOIR_CONFIG = {
 		["zh-cn"] = "点击复制链接并订阅！",
 		["zh-tw"] = "點擊複製連結並訂閱！",
 	}),
+	YouTubeIcone = "127834571883834",        -- secours : ID Roblox de ton icône (vide = automatique)
+	YouTubeBanniere = "73620732594631",     -- secours : ID Roblox de ta bannière (vide = automatique)
 	Site = "https://znrxhb.store",                 -- ex. "https://mon-site.fr"
 	SiteNom = L({
 		en = "ZNRXHB Website", fr = "Site ZNRXHB", es = "Sitio ZNRXHB",
@@ -63,7 +65,7 @@ local NOIR_CONFIG = {
 		["zh-cn"] = "快来看看ZNRXHB网站",
 		["zh-tw"] = "快來看看ZNRXHB網站",
 	}),
-	SiteImages = {},           -- aperçus, ex. { "111111", "222222" }
+	SiteImages = {"78840552225465", "79013679613910", "123324846956732"},           -- aperçus, ex. { "111111", "222222" }
 	AntiAFK = false,           -- true = activé dès le lancement
 }
 
@@ -389,12 +391,14 @@ function Library:CreateWindow(o)
 	-- icône agrandir : 1 carré (normal) / 2 carrés (agrandi)
 	local sqBack = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 2, 0.5, -2), Size = UDim2.fromOffset(9, 9), BackgroundTransparency = 1, Visible = false }, btnMax)
 	stroke(sqBack, K.sub, 1.5, 0)
-	local sqFront = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 0), Size = UDim2.fromOffset(10, 10), BackgroundColor3 = K.bg, BorderSizePixel = 0 }, btnMax)
+	local sqFront = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 0), Size = UDim2.fromOffset(10, 10), BackgroundTransparency = 1, BorderSizePixel = 0 }, btnMax)
 	stroke(sqFront, K.sub, 1.5, 0)
 	new("UICorner", { CornerRadius = UDim.new(0, 2) }, sqFront)
 	new("UICorner", { CornerRadius = UDim.new(0, 2) }, sqBack)
 	local function setMaxIcon(maxed)
 		sqBack.Visible = maxed
+		sqFront.BackgroundColor3 = main.BackgroundColor3
+		sqFront.BackgroundTransparency = maxed and 0 or 1
 		sqFront.Position = maxed and UDim2.new(0.5, -2, 0.5, 2) or UDim2.new(0.5, 0, 0.5, 0)
 	end
 
@@ -1434,6 +1438,48 @@ do
 		return new("UIScale", {}, c)
 	end
 
+	-- survol, clic et rond qui part de l'endroit touché
+	local function lively(c, sc)
+		c.ClipsDescendants = true
+		local at
+		c.InputBegan:Connect(function(i)
+			if isPointer(i) then at = Vector2.new(i.Position.X, i.Position.Y) end
+		end)
+		c.MouseEnter:Connect(function() tween(sc, 0.15, { Scale = 1.015 }) end)
+		c.MouseLeave:Connect(function() tween(sc, 0.15, { Scale = 1 }) end)
+		c.MouseButton1Click:Connect(function()
+			sc.Scale = 0.95
+			tween(sc, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+			local p = at and (at - c.AbsolutePosition) or (c.AbsoluteSize / 2)
+			local wave = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(p.X, p.Y),
+				Size = UDim2.fromOffset(0, 0), BackgroundColor3 = K.white, BackgroundTransparency = 0.6, BorderSizePixel = 0, ZIndex = 5 }, c)
+			new("UICorner", { CornerRadius = UDim.new(1, 0) }, wave)
+			tween(wave, 0.6, { Size = UDim2.fromOffset(900, 900), BackgroundTransparency = 1 })
+			task.delay(0.65, function() wave:Destroy() end)
+		end)
+	end
+
+	-- remplace les lettres "stylées" que Roblox affiche en carrés
+	local function readable(text, fallback)
+		local out = {}
+		pcall(function()
+			for _, cp in utf8.codes(text) do
+				if cp >= 0x1D400 and cp <= 0x1D6A3 then
+					local n = (cp - 0x1D400) % 52
+					out[#out + 1] = string.char(n < 26 and 65 + n or 97 + n - 26)
+				elseif cp >= 0x1D7CE and cp <= 0x1D7FF then
+					out[#out + 1] = string.char(48 + (cp - 0x1D7CE) % 10)
+				elseif cp >= 0xFF01 and cp <= 0xFF5E then
+					out[#out + 1] = string.char(cp - 0xFEE0)
+				elseif cp < 0x250 or (cp >= 0x370 and cp < 0x530) then
+					out[#out + 1] = utf8.char(cp)
+				end
+			end
+		end)
+		local result = table.concat(out):match("^%s*(.-)%s*$")
+		return result ~= "" and result or fallback
+	end
+
 	local function download(url, file)
 		if not (writefile and (getcustomasset or getsynasset)) then return "" end
 		local ok = pcall(function() writefile(file, game:HttpGet(url)) end)
@@ -1445,12 +1491,28 @@ do
 		if req then
 			local ok, r = pcall(req, { Url = url, Method = "GET", Headers = {
 				["Cookie"] = "SOCS=CAI", -- évite la page de consentement en Europe
+				["Accept"] = "text/html,image/png,image/jpeg,*/*;q=0.5",
 				["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
 			} })
-			if ok and r and r.Body then return r.Body end
+			if ok and r and r.Body and r.Body ~= "" then return r.Body end
 		end
 		local ok, body = pcall(function() return game:HttpGet(url) end)
 		return ok and body or ""
+	end
+
+	-- télécharge une image et vérifie que Roblox pourra la lire
+	local function getImage(url, base)
+		if not (writefile and (getcustomasset or getsynasset)) then return "", "ton exécuteur ne peut pas enregistrer d'images" end
+		local data = fetchPage(url)
+		local ext
+		if data:sub(1, 4) == "\137PNG" then ext = "png" elseif data:sub(1, 3) == "\255\216\255" then ext = "jpg" end
+		if not ext then
+			return "", (data:sub(9, 12) == "WEBP") and "format WEBP non lisible" or "image non reçue"
+		end
+		local file = base .. "_" .. #data .. "." .. ext
+		if not pcall(writefile, file, data) then return "", "écriture du fichier impossible" end
+		local asset = resolveImage(file)
+		return asset, (asset == "") and "getcustomasset a échoué" or nil
 	end
 
 	local function youtubeCard(win, tab, url)
@@ -1467,37 +1529,61 @@ do
 		local name = lbl(c, CFG.YouTubeNom or "Ma chaîne YouTube", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 108), Size = UDim2.new(1, -24, 0, 18) })
 		lbl(c, CFG.YouTubeDescription or "Clique pour copier le lien", 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 128), Size = UDim2.new(1, -24, 0, 16), TextTruncate = Enum.TextTruncate.AtEnd })
 
-		c.MouseEnter:Connect(function() tween(sc, 0.15, { Scale = 1.015 }) end)
-		c.MouseLeave:Connect(function() tween(sc, 0.15, { Scale = 1 }) end)
-		c.MouseButton1Click:Connect(function()
-			sc.Scale = 0.95
-			tween(sc, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
-			copy(win, url)
-		end)
+		lively(c, sc)
+		c.MouseButton1Click:Connect(function() copy(win, url) end)
 
-		if RunService:IsStudio() then return end
+		local manualIcon = resolveImage(CFG.YouTubeIcone)
+		local manualBanner = resolveImage(CFG.YouTubeBanniere)
+		if manualIcon ~= "" then icon.Image, play.Visible = manualIcon, false end
+		if manualBanner ~= "" then banner.Image = manualBanner end
+		if RunService:IsStudio() or (manualIcon ~= "" and manualBanner ~= "") then return end
+
 		safe(function()
-			local html = fetchPage(url)
+			local html = fetchPage(url):gsub("\\x(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
+			html = html:gsub("\\u003d", "="):gsub("\\u0026", "&"):gsub("\\/", "/")
 			if not win.Alive then return end
-			local key = url:gsub("[^%w]", "")
+			local problems = {}
+			local function fail(text)
+				problems[#problems + 1] = text
+				warn("[NoirUI] YouTube : " .. text)
+			end
+			local key = url:gsub("^https?://", ""):gsub("[^%w]", "") -- sans "http", sinon l'image n'est pas chargée
+
 			local title = html:match('<meta property="og:title" content="([^"]+)"')
-			if title then name.Text = (title:gsub("&#39;", "'"):gsub("&amp;", "&")) end
+			if title then name.Text = readable((title:gsub("&#39;", "'"):gsub("&amp;", "&")), name.Text) end
 
-			local avatar = html:match('<meta property="og:image" content="([^"]+)"')
-			if avatar then
-				local img = download((avatar:gsub("=s%d+", "=s176")), "noir_yt_" .. key .. "_icon.jpg")
-				if img ~= "" then icon.Image, play.Visible = img, false end
+			if manualIcon == "" then
+				local avatar = html:match('<meta property="og:image" content="([^"]+)"')
+					or html:match('<link rel="image_src" href="([^"]+)"')
+					or html:match('"avatar":{"thumbnails":%[{"url":"([^"]+)"')
+				if avatar then
+					local img, why = getImage((avatar:gsub("=s%d+", "=s176")), "noir_yt_" .. key .. "_icon")
+					if img ~= "" then icon.Image, play.Visible = img, false else fail("icône : " .. why) end
+				else
+					fail(html == "" and "page non reçue" or "icône introuvable (vérifie le lien)")
+				end
 			end
 
-			local pos = html:find('"imageBannerViewModel"', 1, true)
-			if not pos then return end
-			local part = html:sub(pos, pos + 5000):gsub("\\u003d", "="):gsub("\\u0026", "&"):gsub("\\/", "/")
-			local best
-			for u in part:gmatch('"url":"(https://yt3[^"]+)"') do
-				best = best or u
-				if u:find("=w1060", 1, true) then best = u break end
+			if manualBanner == "" then
+				local pos = html:find('"imageBannerViewModel"', 1, true) or html:find('"banner":{"thumbnails"', 1, true)
+				local best
+				if pos then
+					for u in html:sub(pos, pos + 6000):gmatch('"url":"(https://yt3[^"]+)"') do
+						best = best or u
+						if u:find("=w1060", 1, true) then best = u break end
+					end
+				end
+				if best then
+					local img, why = getImage((best:gsub("=w%d+", "=w1024")), "noir_yt_" .. key .. "_banner")
+					if img ~= "" then banner.Image = img else fail("bannière : " .. why) end
+				else
+					fail("bannière introuvable dans la page")
+				end
 			end
-			if best then banner.Image = download(best, "noir_yt_" .. key .. "_banner.jpg") end
+
+			if #problems > 0 then
+				win:Notify({ Title = "YouTube", Text = table.concat(problems, " / "), Duration = 15 })
+			end
 		end)
 	end
 
@@ -1505,6 +1591,7 @@ do
 		local code = link:match("discord%.gg/([%w%-]+)") or link:match("invite/([%w%-]+)") or link
 		local url = "https://discord.gg/" .. code
 		local c = card(tab, 150)
+		lively(c, animate(c))
 		local banner = new("ImageLabel", { Size = UDim2.new(1, 0, 0, 78), BackgroundColor3 = Color3.fromRGB(88, 101, 242),
 			BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop }, c)
 		new("UICorner", { CornerRadius = UDim.new(0, 12) }, banner)
@@ -1512,16 +1599,24 @@ do
 			BackgroundColor3 = K.track, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop, ZIndex = 2 }, c)
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, icon)
 		stroke(icon, K.item, 3, 0)
-		local name = lbl(c, "Serveur Discord", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 108), Size = UDim2.new(1, -24, 0, 18) })
-		local info = lbl(c, "Clique pour copier l'invitation", 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 128), Size = UDim2.new(1, -24, 0, 16) })
-		c.MouseButton1Click:Connect(function() copy(win, url) end)
+		local name = lbl(c, "Serveur Discord", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 108), Size = UDim2.new(1, -150, 0, 18), TextTruncate = Enum.TextTruncate.AtEnd })
+		local info = lbl(c, "Clique pour copier l'invitation", 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 128), Size = UDim2.new(1, -150, 0, 16), TextTruncate = Enum.TextTruncate.AtEnd })
+		local pill = new("Frame", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0, 126), Size = UDim2.fromOffset(116, 34),
+			BackgroundColor3 = Color3.fromRGB(88, 101, 242), BorderSizePixel = 0 }, c)
+		new("UICorner", { CornerRadius = UDim.new(0, 12) }, pill)
+		local action = lbl(pill, "Rejoindre", 13, K.white, FONTB, { Size = UDim2.fromScale(1, 1), TextXAlignment = CENTER })
+		c.MouseButton1Click:Connect(function()
+			copy(win, url)
+			action.Text = "Lien copié !"
+			task.delay(1.5, function() action.Text = "Rejoindre" end)
+		end)
 		if RunService:IsStudio() then return end -- Studio ne peut pas interroger Discord
 		safe(function()
 			local data = HttpService:JSONDecode(game:HttpGet("https://discord.com/api/v9/invites/" .. code .. "?with_counts=true"))
 			local g = data.guild
 			if not (win.Alive and g) then return end
-			name.Text = g.name
-			info.Text = (data.approximate_presence_count or 0) .. " en ligne, " .. (data.approximate_member_count or 0) .. " membres. Clique pour copier."
+			name.Text = readable(g.name, "Serveur Discord")
+			info.Text = (data.approximate_presence_count or 0) .. " en ligne, " .. (data.approximate_member_count or 0) .. " membres"
 			local cdn = "https://cdn.discordapp.com/"
 			if type(g.icon) == "string" then
 				icon.Image = download(cdn .. "icons/" .. g.id .. "/" .. g.icon .. ".png?size=128", "noir_dc_" .. g.id .. "_icon.png")
@@ -1578,7 +1673,6 @@ do
 	local function siteCard(win, tab, url)
 		local c = card(tab, 196)
 		local sc = animate(c)
-		c.ClipsDescendants = true
 		local border = c:FindFirstChildOfClass("UIStroke")
 		border.Color, border.Transparency, border.Thickness = K.white, 0.2, 1.5
 		local g = new("UIGradient", { Rotation = 30 }, border)
@@ -1603,22 +1697,14 @@ do
 		local action = lbl(pill, "Visiter", 13, K.dark, FONTB, { Size = UDim2.new(1, -18, 1, 0), TextXAlignment = CENTER })
 		drawIcon(pill, "chevron", 9, K.dark, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), Rotation = -90 })
 
-		c.MouseEnter:Connect(function() tween(sc, 0.15, { Scale = 1.015 }) end)
-		c.MouseLeave:Connect(function() tween(sc, 0.15, { Scale = 1 }) end)
+		lively(c, sc)
 		local busy = false
 		c.MouseButton1Click:Connect(function()
 			if busy then return end
 			busy = true
-			sc.Scale = 0.95
-			tween(sc, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
-			local wave = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -68, 0, 166),
-				Size = UDim2.fromOffset(0, 0), BackgroundColor3 = K.white, BackgroundTransparency = 0.6, BorderSizePixel = 0, ZIndex = 5 }, c)
-			new("UICorner", { CornerRadius = UDim.new(1, 0) }, wave)
-			tween(wave, 0.6, { Size = UDim2.fromOffset(900, 900), BackgroundTransparency = 1 })
 			action.Text = "Lien copié !"
 			copy(win, url)
 			task.delay(1.5, function()
-				wave:Destroy()
 				action.Text = "Visiter"
 				busy = false
 			end)
@@ -1721,8 +1807,6 @@ do
 			if x then
 				b.Size = UDim2.fromOffset(32, 32)
 				new("UIScale", { Scale = 1.3 }, x)
-				local back = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = K.item2, BorderSizePixel = 0, ZIndex = 0 }, b)
-				new("UICorner", { CornerRadius = UDim.new(0, 10) }, back)
 			end
 		end
 
