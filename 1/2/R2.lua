@@ -1424,21 +1424,81 @@ do
 		return c
 	end
 
-	local function youtubeCard(win, tab, url)
-		local c = card(tab, 68)
-		local logo = new("Frame", { Position = UDim2.fromOffset(12, 17), Size = UDim2.fromOffset(48, 34),
-			BackgroundColor3 = Color3.fromRGB(255, 0, 0), BorderSizePixel = 0 }, c)
-		new("UICorner", { CornerRadius = UDim.new(0, 9) }, logo)
-		lbl(logo, "▶", 16, K.white, FONTB, { Size = UDim2.fromScale(1, 1), TextXAlignment = CENTER })
-		lbl(c, CFG.YouTubeNom or "Ma chaîne YouTube", 14, K.text, FONTB, { Position = UDim2.fromOffset(72, 14), Size = UDim2.new(1, -84, 0, 20) })
-		lbl(c, CFG.YouTubeDescription or "Clique pour copier le lien", 11, K.sub, FONT, { Position = UDim2.fromOffset(72, 36), Size = UDim2.new(1, -84, 0, 18), TextTruncate = Enum.TextTruncate.AtEnd })
-		c.MouseButton1Click:Connect(function() copy(win, url) end)
+	-- le conteneur permet de grossir depuis le centre (0.5 ; 0.5), donc bien droit
+	local function animate(c)
+		local holder = new("Frame", { Size = c.Size, BackgroundTransparency = 1, LayoutOrder = c.LayoutOrder }, c.Parent)
+		c.AnchorPoint = Vector2.new(0.5, 0.5)
+		c.Position = UDim2.fromScale(0.5, 0.5)
+		c.Size = UDim2.fromScale(1, 1)
+		c.Parent = holder
+		return new("UIScale", {}, c)
 	end
 
 	local function download(url, file)
 		if not (writefile and (getcustomasset or getsynasset)) then return "" end
 		local ok = pcall(function() writefile(file, game:HttpGet(url)) end)
 		return ok and resolveImage(file) or ""
+	end
+
+	local function fetchPage(url)
+		local req = request or http_request or (syn and syn.request)
+		if req then
+			local ok, r = pcall(req, { Url = url, Method = "GET", Headers = {
+				["Cookie"] = "SOCS=CAI", -- évite la page de consentement en Europe
+				["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+			} })
+			if ok and r and r.Body then return r.Body end
+		end
+		local ok, body = pcall(function() return game:HttpGet(url) end)
+		return ok and body or ""
+	end
+
+	local function youtubeCard(win, tab, url)
+		local c = card(tab, 150)
+		local sc = animate(c)
+		local banner = new("ImageLabel", { Size = UDim2.new(1, 0, 0, 78), BackgroundColor3 = Color3.fromRGB(255, 0, 0),
+			BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop }, c)
+		new("UICorner", { CornerRadius = UDim.new(0, 12) }, banner)
+		local icon = new("ImageLabel", { Position = UDim2.fromOffset(12, 54), Size = UDim2.fromOffset(48, 48),
+			BackgroundColor3 = Color3.fromRGB(200, 0, 0), BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop, ZIndex = 2 }, c)
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, icon)
+		stroke(icon, K.item, 3, 0)
+		local play = lbl(icon, "▶", 22, K.white, FONTB, { Size = UDim2.fromScale(1, 1), TextXAlignment = CENTER, ZIndex = 3 })
+		local name = lbl(c, CFG.YouTubeNom or "Ma chaîne YouTube", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 108), Size = UDim2.new(1, -24, 0, 18) })
+		lbl(c, CFG.YouTubeDescription or "Clique pour copier le lien", 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 128), Size = UDim2.new(1, -24, 0, 16), TextTruncate = Enum.TextTruncate.AtEnd })
+
+		c.MouseEnter:Connect(function() tween(sc, 0.15, { Scale = 1.015 }) end)
+		c.MouseLeave:Connect(function() tween(sc, 0.15, { Scale = 1 }) end)
+		c.MouseButton1Click:Connect(function()
+			sc.Scale = 0.95
+			tween(sc, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+			copy(win, url)
+		end)
+
+		if RunService:IsStudio() then return end
+		safe(function()
+			local html = fetchPage(url)
+			if not win.Alive then return end
+			local key = url:gsub("[^%w]", "")
+			local title = html:match('<meta property="og:title" content="([^"]+)"')
+			if title then name.Text = (title:gsub("&#39;", "'"):gsub("&amp;", "&")) end
+
+			local avatar = html:match('<meta property="og:image" content="([^"]+)"')
+			if avatar then
+				local img = download((avatar:gsub("=s%d+", "=s176")), "noir_yt_" .. key .. "_icon.jpg")
+				if img ~= "" then icon.Image, play.Visible = img, false end
+			end
+
+			local pos = html:find('"imageBannerViewModel"', 1, true)
+			if not pos then return end
+			local part = html:sub(pos, pos + 5000):gsub("\\u003d", "="):gsub("\\u0026", "&"):gsub("\\/", "/")
+			local best
+			for u in part:gmatch('"url":"(https://yt3[^"]+)"') do
+				best = best or u
+				if u:find("=w1060", 1, true) then best = u break end
+			end
+			if best then banner.Image = download(best, "noir_yt_" .. key .. "_banner.jpg") end
+		end)
 	end
 
 	local function discordCard(win, tab, link)
@@ -1517,7 +1577,7 @@ do
 	-----------------------------------------------------------------
 	local function siteCard(win, tab, url)
 		local c = card(tab, 196)
-		local sc = new("UIScale", {}, c)
+		local sc = animate(c)
 		c.ClipsDescendants = true
 		local border = c:FindFirstChildOfClass("UIStroke")
 		border.Color, border.Transparency, border.Thickness = K.white, 0.2, 1.5
@@ -1534,13 +1594,14 @@ do
 			BackgroundColor3 = K.track, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop, Image = images[1] or "" }, c)
 		new("UICorner", { CornerRadius = UDim.new(0, 9) }, shot)
 
-		lbl(c, CFG.SiteNom or "Mon site", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 144), Size = UDim2.new(1, -130, 0, 20) })
-		lbl(c, CFG.SiteDescription or url, 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 166), Size = UDim2.new(1, -130, 0, 18), TextTruncate = Enum.TextTruncate.AtEnd })
-		local pill = new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 149), Size = UDim2.fromOffset(104, 30),
+		lbl(c, CFG.SiteNom or "Mon site", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 144), Size = UDim2.new(1, -140, 0, 20) })
+		lbl(c, CFG.SiteDescription or url, 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 166), Size = UDim2.new(1, -140, 0, 18), TextTruncate = Enum.TextTruncate.AtEnd })
+		local pill = new("Frame", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0, 166), Size = UDim2.fromOffset(116, 38),
 			BackgroundColor3 = K.white, BorderSizePixel = 0 }, c)
-		new("UICorner", { CornerRadius = UDim.new(1, 0) }, pill)
-		local pg = new("UIGradient", { Color = g.Color }, pill)
-		local action = lbl(pill, "Visiter", 12, K.dark, FONTB, { Size = UDim2.fromScale(1, 1), TextXAlignment = CENTER })
+		new("UICorner", { CornerRadius = UDim.new(0, 12) }, pill)
+		new("UIGradient", { Color = g.Color }, pill)
+		local action = lbl(pill, "Visiter", 13, K.dark, FONTB, { Size = UDim2.new(1, -18, 1, 0), TextXAlignment = CENTER })
+		drawIcon(pill, "chevron", 9, K.dark, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), Rotation = -90 })
 
 		c.MouseEnter:Connect(function() tween(sc, 0.15, { Scale = 1.015 }) end)
 		c.MouseLeave:Connect(function() tween(sc, 0.15, { Scale = 1 }) end)
@@ -1550,7 +1611,7 @@ do
 			busy = true
 			sc.Scale = 0.95
 			tween(sc, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
-			local wave = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -62, 0, 164),
+			local wave = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -68, 0, 166),
 				Size = UDim2.fromOffset(0, 0), BackgroundColor3 = K.white, BackgroundTransparency = 0.6, BorderSizePixel = 0, ZIndex = 5 }, c)
 			new("UICorner", { CornerRadius = UDim.new(1, 0) }, wave)
 			tween(wave, 0.6, { Size = UDim2.fromOffset(900, 900), BackgroundTransparency = 1 })
@@ -1613,7 +1674,7 @@ do
 			end)
 		end
 
-		-- arrêt complet : croix, "Unload UI" ou relance du script
+		-- arrêt complet : "Unload UI" ou relance du script (la croix réduit seulement)
 		local baseDestroy, baseNotify = win.Destroy, win.Notify
 		function win:Notify(n) if win.Alive then baseNotify(self, n) end end
 		function win:Destroy()
@@ -1654,21 +1715,30 @@ do
 		end
 
 		local bar = main.TitleBar
+		-- croix plus grande : elle réduit seulement en rond (déjà géré par btnClose)
 		for _, b in ipairs(bar:GetChildren()) do
-			if b:IsA("TextButton") and b:FindFirstChild("Icon_x") then
-				win:Connect(b.MouseButton1Click, function() win:Destroy() end)
+			local x = b:IsA("TextButton") and b:FindFirstChild("Icon_x")
+			if x then
+				b.Size = UDim2.fromOffset(32, 32)
+				new("UIScale", { Scale = 1.3 }, x)
+				local back = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = K.item2, BorderSizePixel = 0, ZIndex = 0 }, b)
+				new("UICorner", { CornerRadius = UDim.new(0, 10) }, back)
 			end
 		end
 
-		-- icône plus grande et ronde, qui remplit tout le rond
-		local function round(img, size, pos)
+		-- l'icône garde sa propre forme, sans fond ni masque
+		local function adapt(img, size, pos)
 			if not img then return end
-			img.Size, img.ScaleType = size, Enum.ScaleType.Crop
+			img.Size, img.ScaleType, img.BackgroundTransparency = size, Enum.ScaleType.Fit, 1
 			if pos then img.Position = pos end
-			new("UICorner", { CornerRadius = UDim.new(1, 0) }, img)
 		end
-		round(bar:FindFirstChildOfClass("ImageLabel"), UDim2.fromOffset(32, 32), UDim2.fromOffset(8, 4))
-		round(gui.Bubble:FindFirstChildOfClass("ImageLabel"), UDim2.fromScale(1, 1))
+		adapt(bar:FindFirstChildOfClass("ImageLabel"), UDim2.fromOffset(32, 32), UDim2.fromOffset(8, 4))
+		local bubbleImg = gui.Bubble:FindFirstChildOfClass("ImageLabel")
+		if bubbleImg then
+			adapt(bubbleImg, UDim2.fromScale(1, 1))
+			gui.Bubble.BackgroundTransparency = 1
+			gui.Bubble:FindFirstChildOfClass("UIStroke").Enabled = false
+		end
 
 		-- fond
 		local bg = X.bg or { 11, 11, 15 }
