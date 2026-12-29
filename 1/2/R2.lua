@@ -2079,6 +2079,13 @@ do
 			local dx, dy = (x - 0.32) / 0.2, (y - 0.76) / 0.16
 			return dx * dx + dy * dy <= 1 or (x >= 0.42 and x <= 0.53 and y >= 0.1 and y <= 0.76) or (x >= 0.53 and x <= 0.82 and y >= 0.1 and y <= 0.3)
 		end,
+		plus = function(x, y)
+			return x > 0.08 and x < 0.92 and y > 0.08 and y < 0.92 and (math.abs(x - 0.5) < 0.09 or math.abs(y - 0.5) < 0.09)
+		end,
+		list = function(x, y)
+			local line = math.abs(y - 0.2) < 0.08 or math.abs(y - 0.5) < 0.08 or math.abs(y - 0.8) < 0.08
+			return line and ((x >= 0.06 and x <= 0.22) or (x >= 0.34 and x <= 0.96))
+		end,
 		speaker = function(x, y)
 			local d = math.abs(y - 0.5)
 			if x >= 0.04 and x <= 0.28 and d <= 0.16 then return true end
@@ -2559,18 +2566,22 @@ do
 			local t2 = lbl(seekRow, "0:00", 10, K.sub, FONTM, { Position = UDim2.new(1, -50, 0, 17), Size = UDim2.fromOffset(50, 12), TextXAlignment = RIGHT })
 
 			local controls = row(box, 44, 3)
-			local function ctrl(x, size, kind, iconSize)
+			controls.ZIndex = 10
+			local function ctrl(scale, x, size, kind, iconSize)
 				local b = raw(controls, "TextButton", { Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, x, 0.5, 0), Size = UDim2.fromOffset(size, size), BackgroundColor3 = K.white, BackgroundTransparency = 1 })
+					Position = UDim2.new(scale, x, 0.5, 0), Size = UDim2.fromOffset(size, size), BackgroundColor3 = K.white, BackgroundTransparency = 1 })
 				round(b, size / 2)
-				local ic = icon(b, kind, iconSize, "text", UDim2.fromScale(0.5, 0.5))
+				icon(b, kind, iconSize, "text", UDim2.fromScale(0.5, 0.5))
 				b.MouseEnter:Connect(function() tween(b, 0.12, { BackgroundTransparency = 0.9 }) end)
 				b.MouseLeave:Connect(function() tween(b, 0.12, { BackgroundTransparency = 1 }) end)
-				return b, ic
+				return b
 			end
-			local back = ctrl(-58, 36, "back", 20)
-			local fwd = ctrl(58, 36, "forward", 20)
-			local gear, gearIcon = ctrl(108, 32, "gear", 18)
+			local listBtn = ctrl(0, 15, 30, "list", 16)
+			local plusBtn = ctrl(0, 47, 30, "plus", 14)
+			local back = ctrl(0.5, -42, 32, "back", 20)
+			local fwd = ctrl(0.5, 42, 32, "forward", 20)
+			local gear = ctrl(1, -47, 30, "gear", 18)
+			local speaker = ctrl(1, -15, 30, "speaker", 18)
 			local playBtn = raw(controls, "TextButton", { Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(44, 44), BackgroundColor3 = K.white })
 			round(playBtn, 22)
@@ -2579,10 +2590,25 @@ do
 			local pauseIcon = icon(playBtn, "pause", 18, "dark", UDim2.fromScale(0.5, 0.5))
 			pauseIcon.Visible = false
 
-			local volRow = row(box, 18, 4)
-			icon(volRow, "speaker", 16, "sub", UDim2.new(0, 10, 0.5, 0))
-			local vol, setVol = slider(volRow, { Position = UDim2.fromOffset(28, 1), Size = UDim2.new(1, -36, 0, 16) })
+			-- volume : barre verticale cachée, au-dessus du haut-parleur
+			local volPop = frame(controls, { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(1, -15, 0, 4), Size = UDim2.fromOffset(30, 96),
+				BackgroundColor3 = K.item2, Visible = false, Active = true, ZIndex = 20 })
+			round(volPop, 15)
+			stroke(volPop, K.white, 1, 0.85)
+			local vol = frame(volPop, { Position = UDim2.fromOffset(0, 10), Size = UDim2.new(1, 0, 1, -20), BackgroundTransparency = 1, Active = true })
+			local volTrack = frame(vol, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.new(0, 4, 1, 0), BackgroundColor3 = K.track })
+			round(volTrack, 2)
+			local volFill = raw(volTrack, "Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), BackgroundColor3 = K.white })
+			round(volFill, 2)
+			accentOn(volFill).Rotation = 90
+			local volKnob = raw(volTrack, "Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(12, 12), BackgroundColor3 = K.white })
+			round(volKnob, 6)
+			local function setVol(x)
+				volFill.Size = UDim2.fromScale(1, x)
+				volKnob.Position = UDim2.fromScale(0.5, 1 - x)
+			end
 			setVol(clamp(P.volume or 0.5, 0, 1))
+			speaker.MouseButton1Click:Connect(function() volPop.Visible = not volPop.Visible end)
 
 			local opts = row(box, 92, 5)
 			opts.Visible = false
@@ -2614,15 +2640,13 @@ do
 				sound.PlaybackSpeed = speeds[si]
 				speed.Text = "Vitesse x" .. speeds[si]
 			end)
-			gear.MouseButton1Click:Connect(function() opts.Visible = not opts.Visible end)
-
 			local chosen
-			local function play(e)
+			local draw
+			local function load(e)
 				chosen = e
 				sound:Stop()
 				sound.SoundId = soundId(e.Son)
 				sound.TimePosition = 0
-				sound:Play()
 				now.Text = e.Nom
 				sub.Text = "ID " .. e.Son
 				setCover((e.Image and e.Image ~= "") and e.Image or findImage(e.Nom, e.Son))
@@ -2647,7 +2671,7 @@ do
 				jump((pos.X - seek.AbsolutePosition.X) / math.max(1, seek.AbsoluteSize.X) * sound.TimeLength)
 			end)
 			draggable(vol, page, function(pos)
-				P.volume = clamp((pos.X - vol.AbsolutePosition.X) / math.max(1, vol.AbsoluteSize.X), 0, 1)
+				P.volume = clamp(1 - (pos.Y - vol.AbsolutePosition.Y) / math.max(1, vol.AbsoluteSize.Y), 0, 1)
 				sound.Volume = P.volume
 				setVol(P.volume)
 			end)
@@ -2666,7 +2690,10 @@ do
 				CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, LayoutOrder = 6,
 			}, box)
 			list(rows, 4)
-			local function draw()
+			local empty = lbl(box, "Aucun son enregistré : appuie sur +", 11, K.sub, FONT, { Size = UDim2.new(1, 0, 0, 24), LayoutOrder = 6, TextXAlignment = CENTER, Visible = false })
+			local listOpen = false
+			rows.Visible = false
+			function draw()
 				for _, ch in ipairs(rows:GetChildren()) do
 					if ch:IsA("Frame") then ch:Destroy() end
 				end
@@ -2678,15 +2705,20 @@ do
 					item.order = (P.favs[item.key] and 0 or 1000) + i
 				end
 				rows.Size = UDim2.new(1, 0, 0, math.min(#all, 4) * 48)
-				rows.Visible = #all > 0
+				rows.Visible = listOpen and #all > 0
+				empty.Visible = listOpen and #all == 0
 				for _, item in ipairs(all) do
 					local e = item.e
 					local r = frame(rows, { Size = UDim2.new(1, -6, 0, 44), BackgroundColor3 = K.item2, LayoutOrder = item.order })
 					round(r, 10)
+					if chosen == e then accentOn(stroke(r, K.white, 1.5, 0)) end
 					cover(r, 34, UDim2.fromOffset(5, 5))((e.Image and e.Image ~= "") and e.Image or findImage(e.Nom, e.Son))
 					local pick = mk("TextButton", { Text = e.Nom, BackgroundTransparency = 1, Position = UDim2.fromOffset(48, 0), Size = UDim2.new(1, -112, 1, 0),
 						TextColor3 = K.text, Font = FONTM, TextSize = 12, TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd }, r)
-					pick.MouseButton1Click:Connect(function() play(e) end)
+					pick.MouseButton1Click:Connect(function()
+						load(e)
+						draw()
+					end)
 					local star = mk("TextButton", { Text = "", BackgroundTransparency = 1, Position = UDim2.new(1, -60, 0, 0), Size = UDim2.fromOffset(30, 44) }, r)
 					local fav = P.favs[item.key]
 					icon(star, fav and "star" or "starline", 18, fav and "fav" or "sub", UDim2.fromScale(0.5, 0.5))
@@ -2708,17 +2740,30 @@ do
 			end
 
 			-- ajout d'un son
+			local form = frame(box, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 7, Visible = false })
+			list(form, 8)
 			local function field(order, title, placeholder)
-				local r = row(box, 44, order)
+				local r = row(form, 44, order)
 				lbl(r, title, 11, K.sub, FONTM, { Size = UDim2.new(1, 0, 0, 14) })
 				return input(r, placeholder, { Position = UDim2.fromOffset(0, 16), Size = UDim2.new(1, 0, 0, 28) })
 			end
-			local line2 = row(box, 1, 7)
-			line2.BackgroundTransparency, line2.BackgroundColor3 = 0.9, K.white
 			local idIn = field(8, "ID du son", "Exemple : 1234567890")
 			local nameIn = field(9, "Nom du son", "Rempli automatiquement")
 			local imgIn = field(10, "ID de l'image pour ce son (facultatif)", "Laisse vide si tu n'en as pas")
-			local addBtn = button(box, "Enregistrer le son", { Size = UDim2.new(1, 0, 0, 32), LayoutOrder = 11 })
+			local addBtn = button(form, "Enregistrer le son", { Size = UDim2.new(1, 0, 0, 32), LayoutOrder = 11 })
+
+			local function openPanel(which)
+				local wasOpen = (which == "list" and listOpen) or (which == "add" and form.Visible) or (which == "opts" and opts.Visible)
+				if wasOpen then which = nil end
+				listOpen = which == "list"
+				form.Visible = which == "add"
+				opts.Visible = which == "opts"
+				volPop.Visible = false
+				draw()
+			end
+			listBtn.MouseButton1Click:Connect(function() openPanel("list") end)
+			plusBtn.MouseButton1Click:Connect(function() openPanel("add") end)
+			gear.MouseButton1Click:Connect(function() openPanel("opts") end)
 
 			local function cleanId(t) return (t:gsub("^%s+", ""):gsub("%s+$", ""):gsub("^rbxassetid://", "")) end
 			local autoFor
@@ -2750,8 +2795,8 @@ do
 					P.sounds[#P.sounds + 1] = e
 					idIn.Text, nameIn.Text, imgIn.Text = "", "", ""
 					save()
-					draw()
-					play(e)
+					load(e)
+					openPanel(nil)
 					adding = false
 				end)
 			end)
