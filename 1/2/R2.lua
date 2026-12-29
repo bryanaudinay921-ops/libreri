@@ -9,23 +9,23 @@ local NOIR_CONFIG = {
 	Discord = "https://discord.gg/bGkA7Sbzae",              -- ex. "https://discord.gg/moncode"
 	YouTube = "https://www.youtube.com/@ZNRHB",              -- lien de ta chaîne
 	YouTubeNom = L({
-		en = "ZNRXHB : my YouTube channel",
-		fr = "ZNRXHB : ma chaîne YouTube",
-		es = "ZNRXHB : mi canal de YouTube",
-		pt = "ZNRXHB : meu canal do YouTube",
-		de = "ZNRXHB : mein YouTube-Kanal",
-		it = "ZNRXHB : il mio canale YouTube",
-		ru = "ZNRXHB : мой YouTube-канал",
-		pl = "ZNRXHB : mój kanał YouTube",
-		tr = "ZNRXHB : YouTube kanalım",
-		ar = "ZNRXHB : قناتي على يوتيوب",
-		id = "ZNRXHB : channel YouTube saya",
-		th = "ZNRXHB : ช่อง YouTube ของฉัน",
-		vi = "ZNRXHB : kênh YouTube của tôi",
-		ja = "ZNRXHB : 私のYouTube",
-		ko = "ZNRXHB : 내 YouTube 채널",
-		["zh-cn"] = "ZNRXHB : 我的YouTube频道",
-		["zh-tw"] = "ZNRXHB : 我的YouTube頻道",
+		en = "ZNRXHB┃YouTube channel",
+		fr = "ZNRXHB┃chaîne YouTube",
+		es = "ZNRXHB┃canal de YouTube",
+		pt = "ZNRXHB┃canal do YouTube",
+		de = "ZNRXHB┃ YouTube-Kanal",
+		it = "ZNRXHB┃ canale YouTube",
+		ru = "ZNRXHB┃YouTube-канал",
+		pl = "ZNRXHB┃kanał YouTube",
+		tr = "ZNRXHB┃YouTube kanalı",
+		ar = "ZNRXHB┃قناة يوتيوب",
+		id = "ZNRXHB┃Saluran YouTube",
+		th = "ZNRXHB┃ช่อง YouTube",
+		vi = "ZNRXHB┃Kênh YouTube",
+		ja = "ZNRXHB┃YouTubeチャンネル",
+		ko = "ZNRXHB┃유튜브 채널",
+		["zh-cn"] = "ZNRXHB┃YouTube 频道",
+		["zh-tw"] = "ZNRXHB┃YouTube 频道",
 	}),
 	YouTubeDescription = L({
 		en = "Click to copy my channel link, then paste it in your browser to join!",
@@ -1975,7 +1975,26 @@ end
 do
 	-- TES SONS PRÉDÉFINIS : Son = ID audio Roblox, Image = ID image (ou "")
 	local CATALOGUE = {
-		-- { Nom = "Mon son", Son = "1234567890", Image = "" },
+		{ Nom = "Pixel Terror - Amnesia", Son = "5410084346", Image = "5410084346" }, -- 1
+		{ Nom = "MTG No One (Funk BH)", Son = "96712711192517", Image = "96712711192517" }, -- 2
+		{ Nom = "SA KA BAY", Son = "114118758087369", Image = "140510495652169" }, -- 3
+		{ Nom = "Koméla", Son = "85991051381445", Image = "85991051381445" }, -- 4
+		{ Nom = "Jet2Holidays Bouyon Riddim", Son = "76534809794793", Image = "76534809794793" }, -- 5
+		{ Nom = "All-10-Ah-Dem", Son = "140076889666187", Image = "140076889666187" }, -- 6
+		{ Nom = "RMF", Son = "71423668449549", Image = "71423668449549" }, -- 7
+		{ Nom = "MTG ÉCOUTEZ-MOI MAINTENANT", Son = "97283295521264", Image = "97283295521264" }, -- 8
+		{ Nom = "Tony Romera - Je ne peux pas", Son = "5410082805", Image = "5410082805" }, -- 9
+		{ Nom = "Ma nana", Son = "128013054907714", Image = "128013054907714" }, -- 10
+		{ Nom = "MA JOLIE", Son = "95665743653583", Image = "95665743653583" }, -- 11
+		{ Nom = "laise", Son = "97006515180971", Image = "97006515180971" }, -- 12
+		{ Nom = "I Cant Move On-Hoodtrap", Son = "127012181396114", Image = "127012181396114" }, -- 13
+		{ Nom = "bazooka", Son = "121252909004354", Image = "" }, -- 14
+		{ Nom = "Dairy-milk", Son = "125748599342130", Image = "" }, -- 15
+		{ Nom = "Gooseberry Funk", Son = "116475172465629", Image = "116475172465629" }, -- 16
+		{ Nom = "JOGET TANTAE JJ HAPPY (RADYA SOPAN) 2026", Son = "131991073941929", Image = "131991073941929" }, -- 17
+		{ Nom = "Midnight-Christmas-Lounge", Son = "102872702240890", Image = "102872702240890" }, -- 18
+		{ Nom = "City-Lights-Fade-Slowed", Son = "103573705950363", Image = "103573705950363" }, -- 19
+		{ Nom = "Your-Old-Life", Son = "91785810573969", Image = "91785810573969" }, -- 20
 	}
 	local LARGEUR_CARTE = 282 -- taille fixe des cartes de l'accueil
 
