@@ -9,31 +9,42 @@ local NOIR_CONFIG = {
 	Discord = "https://discord.gg/bGkA7Sbzae",              -- ex. "https://discord.gg/moncode"
 	YouTube = "https://www.youtube.com/@ZNRHB",              -- lien de ta chaîne
 	YouTubeNom = L({
-		en = "My YouTube channel", fr = "Ma chaîne YouTube", es = "Mi canal de YouTube",
-		pt = "Meu canal do YouTube", de = "Mein YouTube-Kanal", it = "Il mio canale YouTube",
-		ru = "Мой YouTube-канал", pl = "Mój kanał YouTube", tr = "YouTube kanalım",
-		ar = "قناتي على يوتيوب", id = "Channel YouTube saya", th = "ช่อง YouTube ของฉัน",
-		vi = "Kênh YouTube của tôi", ja = "私のYouTubeチャンネル", ko = "내 YouTube 채널",
-		["zh-cn"] = "我的YouTube频道", ["zh-tw"] = "我的YouTube頻道",
+		en = "ZNRXHB : my YouTube channel",
+		fr = "ZNRXHB : ma chaîne YouTube",
+		es = "ZNRXHB : mi canal de YouTube",
+		pt = "ZNRXHB : meu canal do YouTube",
+		de = "ZNRXHB : mein YouTube-Kanal",
+		it = "ZNRXHB : il mio canale YouTube",
+		ru = "ZNRXHB : мой YouTube-канал",
+		pl = "ZNRXHB : mój kanał YouTube",
+		tr = "ZNRXHB : YouTube kanalım",
+		ar = "ZNRXHB : قناتي على يوتيوب",
+		id = "ZNRXHB : channel YouTube saya",
+		th = "ZNRXHB : ช่อง YouTube ของฉัน",
+		vi = "ZNRXHB : kênh YouTube của tôi",
+		ja = "ZNRXHB : 私のYouTube",
+		ko = "ZNRXHB : 내 YouTube 채널",
+		["zh-cn"] = "ZNRXHB : 我的YouTube频道",
+		["zh-tw"] = "ZNRXHB : 我的YouTube頻道",
 	}),
 	YouTubeDescription = L({
-		en = "Click to copy the link and subscribe!",
-		fr = "Clique pour copier le lien et abonne-toi !",
-		es = "¡Haz clic para copiar el enlace y suscríbete!",
-		pt = "Clique para copiar o link e se inscreva!",
-		de = "Klicke, um den Link zu kopieren, und abonniere!",
-		it = "Clicca per copiare il link e iscriviti!",
-		ru = "Нажми, чтобы скопировать ссылку, и подпишись!",
-		pl = "Kliknij, aby skopiować link, i zasubskrybuj!",
-		tr = "Bağlantıyı kopyalamak için tıkla ve abone ol!",
-		ar = "انقر لنسخ الرابط واشترك!",
-		id = "Klik untuk menyalin tautan dan subscribe!",
-		th = "คลิกเพื่อคัดลอกลิงก์ แล้วกดติดตามเลย!",
-		vi = "Nhấn để sao chép liên kết và đăng ký kênh!",
-		ja = "クリックしてリンクをコピーし、チャンネル登録してね！",
-		ko = "클릭해서 링크를 복사하고 구독하세요!",
-		["zh-cn"] = "点击复制链接并订阅！",
-		["zh-tw"] = "點擊複製連結並訂閱！",
+		en = "Click to copy my channel link, then paste it in your browser to join!",
+		fr = "Clique pour copier le lien de ma chaîne, puis colle-le dans ton navigateur !",
+		es = "Haz clic para copiar el enlace de mi canal y pégalo en tu navegador.",
+		pt = "Clique para copiar o link do meu canal e cole no seu navegador!",
+		de = "Klicke, um meinen Kanal-Link zu kopieren, und füge ihn im Browser ein!",
+		it = "Clicca per copiare il link del mio canale e incollalo nel browser!",
+		ru = "Нажми, чтобы скопировать ссылку на мой канал, и вставь её в браузер!",
+		pl = "Kliknij, aby skopiować link do mojego kanału, i wklej go w przeglądarce!",
+		tr = "Kanalımın bağlantısını kopyalamak için tıkla, sonra tarayıcına yapıştır!",
+		ar = "انقر لنسخ رابط قناتي ثم الصقه في متصفحك!",
+		id = "Klik untuk menyalin tautan channel saya, lalu tempel di browser!",
+		th = "คลิกเพื่อคัดลอกลิงก์ช่องของฉัน แล้ววางในเบราว์เซอร์!",
+		vi = "Nhấn để sao chép liên kết kênh của tôi, rồi dán vào trình duyệt!",
+		ja = "クリックしてチャンネルのリンクをコピーし、ブラウザに貼り付けてね！",
+		ko = "클릭해서 내 채널 링크를 복사한 뒤 브라우저에 붙여넣으세요!",
+		["zh-cn"] = "点击复制我的频道链接，然后粘贴到浏览器打开！",
+		["zh-tw"] = "點擊複製我的頻道連結，然後貼到瀏覽器開啟！",
 	}),
 	YouTubeIcone = "127834571883834",        -- secours : ID Roblox de ton icône (vide = automatique)
 	YouTubeBanniere = "73620732594631",     -- secours : ID Roblox de ta bannière (vide = automatique)
@@ -1535,7 +1546,7 @@ do
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, icon)
 		stroke(icon, K.item, 3, 0)
 		local name = lbl(c, CFG.YouTubeNom or "Ma chaîne YouTube", 14, K.text, FONTB, { Position = UDim2.fromOffset(54, 146), Size = UDim2.new(1, -62, 0, 18), TextTruncate = Enum.TextTruncate.AtEnd })
-		lbl(c, CFG.YouTubeDescription or "Clique pour copier le lien", 11, K.sub, FONT, { Position = UDim2.fromOffset(54, 166), Size = UDim2.new(1, -62, 0, 16), TextTruncate = Enum.TextTruncate.AtEnd })
+		lbl(c, CFG.YouTubeDescription or "Clique pour copier le lien", 11, K.sub, FONT, { Position = UDim2.fromOffset(54, 164), Size = UDim2.new(1, -60, 0, 30), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
 
 		lively(c, sc)
 		c.MouseButton1Click:Connect(function() copy(win, url) end)
@@ -1558,8 +1569,6 @@ do
 			end
 			local key = url:gsub("^https?://", ""):gsub("[^%w]", "") -- sans "http", sinon l'image n'est pas chargée
 
-			local title = html:match('<meta property="og:title" content="([^"]+)"')
-			if title then name.Text = readable((title:gsub("&#39;", "'"):gsub("&amp;", "&")), name.Text) end
 
 			local avatar = html:match('<meta property="og:image" content="([^"]+)"')
 				or html:match('<link rel="image_src" href="([^"]+)"')
@@ -2140,6 +2149,42 @@ do
 			if writefile then pcall(function() writefile(file, HttpService:JSONEncode(P)) end) end
 		end
 
+		-- éléments qui ont un menu au clic droit
+		local targets = setmetatable({}, { __mode = "k" })
+
+		-- petite fenêtre pour modifier un thème ou un son : fields = { { "Titre", "valeur" }, ... }
+		local dialog
+		local function ask(title, fields, onSave)
+			if dialog then dialog:Destroy() end
+			dialog = raw(main, "TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45, ZIndex = 80 })
+			round(dialog, 16)
+			local card = frame(dialog, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(0, 260, 0, 0),
+				AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = K.panel, Active = true })
+			round(card, 12)
+			stroke(card, K.white, 1, 0.85)
+			mk("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }, card)
+			list(card, 6)
+			lbl(card, title, 13, K.text, FONTB, { Size = UDim2.new(1, 0, 0, 18), LayoutOrder = 1, TextTruncate = Enum.TextTruncate.AtEnd })
+			local boxes = {}
+			for i, f in ipairs(fields) do
+				lbl(card, f[1], 11, K.sub, FONTM, { Size = UDim2.new(1, 0, 0, 14), LayoutOrder = i * 2 })
+				boxes[i] = input(card, f[1], { Text = f[2] or "", Size = UDim2.new(1, 0, 0, 28), LayoutOrder = i * 2 + 1 })
+			end
+			local r = row(card, 30, 100)
+			local cancel = button(r, "Annuler", { Size = UDim2.new(0.5, -3, 1, 0) })
+			local ok = button(r, "Enregistrer", { Position = UDim2.new(0.5, 3, 0, 0), Size = UDim2.new(0.5, -3, 1, 0) })
+			local function close()
+				if dialog then dialog:Destroy() dialog = nil end
+			end
+			cancel.MouseButton1Click:Connect(close)
+			ok.MouseButton1Click:Connect(function()
+				local values = {}
+				for i, b in ipairs(boxes) do values[i] = (b.Text:gsub("^%s+", ""):gsub("%s+$", "")) end
+				close()
+				onSave(values)
+			end)
+		end
+
 		local tabByName = {}
 		for _, t in ipairs(win.Tabs) do tabByName[t.Name] = t end
 
@@ -2424,11 +2469,22 @@ do
 						select(current)
 						save()
 					end)
-					del.MouseButton1Click:Connect(function()
+					local function remove()
 						table.remove(P.presets, i)
 						save()
 						drawPresets()
-					end)
+					end
+					del.MouseButton1Click:Connect(remove)
+					targets[r] = { text = pr.name, only = true, actions = {
+						{ Text = "Renommer", Callback = function()
+							ask("Renommer le thème", { { "Nom", pr.name } }, function(v)
+								if v[1] ~= "" then pr.name = v[1] end
+								save()
+								drawPresets()
+							end)
+						end },
+						{ Text = "Supprimer", Callback = remove },
+					} }
 				end
 			end
 			add.MouseButton1Click:Connect(function()
@@ -2712,6 +2768,37 @@ do
 					local r = frame(rows, { Size = UDim2.new(1, -6, 0, 44), BackgroundColor3 = K.item2, LayoutOrder = item.order })
 					round(r, 10)
 					if chosen == e then accentOn(stroke(r, K.white, 1.5, 0)) end
+					if item.mine then
+						targets[r] = { text = e.Nom, only = true, actions = {
+							{ Text = "Modifier (nom, image, ID)", Callback = function()
+								ask("Modifier le son", { { "Nom du son", e.Nom }, { "ID du son", e.Son }, { "ID de l'image", e.Image } }, function(v)
+									local oldId, wasFav = e.Son, P.favs[item.key]
+									P.favs[item.key] = nil
+									if v[1] ~= "" then e.Nom = v[1] end
+									local id = v[2]:gsub("^rbxassetid://", "")
+									if id ~= "" then e.Son = id end
+									e.Image = v[3]:gsub("^rbxassetid://", "")
+									if wasFav then P.favs[e.Nom .. "|" .. e.Son] = true end
+									if chosen == e then
+										if e.Son ~= oldId then
+											load(e)
+										else
+											now.Text = e.Nom
+											setCover(e.Image ~= "" and e.Image or findImage(e.Nom, e.Son))
+										end
+									end
+									save()
+									draw()
+								end)
+							end },
+							{ Text = "Supprimer", Callback = function()
+								table.remove(P.sounds, item.mine)
+								P.favs[item.key] = nil
+								save()
+								draw()
+							end },
+						} }
+					end
 					cover(r, 34, UDim2.fromOffset(5, 5))((e.Image and e.Image ~= "") and e.Image or findImage(e.Nom, e.Son))
 					local pick = mk("TextButton", { Text = e.Nom, BackgroundTransparency = 1, Position = UDim2.fromOffset(48, 0), Size = UDim2.new(1, -112, 1, 0),
 						TextColor3 = K.text, Font = FONTM, TextSize = 12, TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd }, r)
@@ -2806,7 +2893,6 @@ do
 		-----------------------------------------------------------------
 		-- CLIC DROIT (appui long sur mobile)
 		-----------------------------------------------------------------
-		local targets = setmetatable({}, { __mode = "k" })
 		local extra = {} -- actions ajoutées avec win:AddContextAction
 		function win:AddContextAction(a) extra[#extra + 1] = a end
 
@@ -2865,7 +2951,13 @@ do
 			if not (main.Visible and inside(main, p)) then return end
 			local target, best = nil, math.huge
 			for o, info in pairs(targets) do
-				if o.Parent and shown(o) and inside(o, p) then
+				local visible = o.Parent and shown(o) and inside(o, p)
+				local up = visible and o.Parent
+				while up and up ~= gui do
+					if up:IsA("ScrollingFrame") and not inside(up, p) then visible = false end
+					up = up.Parent
+				end
+				if visible then
 					local area = o.AbsoluteSize.X * o.AbsoluteSize.Y
 					if area < best then target, best = info, area end
 				end
@@ -2892,13 +2984,15 @@ do
 				title(target.text)
 				for _, a in ipairs(target.actions or {}) do action(a) end
 			end
-			for _, a in ipairs(extra) do
-				if not a.Target or (target and a.Target == target.text) then action(a) end
+			if not (target and target.only) then
+				for _, a in ipairs(extra) do
+					if not a.Target or (target and a.Target == target.text) then action(a) end
+				end
+				title("Statistiques")
+				title(fps .. " FPS  |  " .. getPing() .. " ms")
+				title(#Players:GetPlayers() .. " joueur(s) sur le serveur")
+				action({ Text = "Réduire en bulle", Callback = function() win:SetVisible(false) end })
 			end
-			title("Statistiques")
-			title(fps .. " FPS  |  " .. getPing() .. " ms")
-			title(#Players:GetPlayers() .. " joueur(s) sur le serveur")
-			action({ Text = "Réduire en bulle", Callback = function() win:SetVisible(false) end })
 			local off, screen = gui.AbsolutePosition, gui.AbsoluteSize
 			local x, y = p.X - off.X, p.Y - off.Y
 			menu.Position = UDim2.fromOffset(math.min(x, screen.X - 196), math.min(y, screen.Y - menu.AbsoluteSize.Y - 6))
@@ -2922,6 +3016,224 @@ do
 		win:Connect(UIS.TouchLongPress, function(positions, state)
 			if state == Enum.UserInputState.Begin and positions[1] and not drag then open(positions[1]) end
 		end)
+
+		-----------------------------------------------------------------
+		-- CURSEURS : case repliable, uniquement des icônes à cocher
+		-----------------------------------------------------------------
+		if st then
+			local function poly(pts)
+				return function(x, y)
+					local inside, j = false, #pts
+					for i = 1, #pts do
+						local p, q = pts[i], pts[j]
+						if (p[2] > y) ~= (q[2] > y) and x < (q[1] - p[1]) * (y - p[2]) / (q[2] - p[2]) + p[1] then inside = not inside end
+						j = i
+					end
+					return inside
+				end
+			end
+			-- forme faite de traits épais : { x1, y1, x2, y2, rayon }
+			local function strokes(segs)
+				return function(x, y)
+					for _, g in ipairs(segs) do
+						local dx, dy = g[3] - g[1], g[4] - g[2]
+						local t = clamp(((x - g[1]) * dx + (y - g[2]) * dy) / math.max(0.0001, dx * dx + dy * dy), 0, 1)
+						local ex, ey = x - g[1] - dx * t, y - g[2] - dy * t
+						if ex * ex + ey * ey <= g[5] * g[5] then return true end
+					end
+					return false
+				end
+			end
+			local function radius(x, y) return math.sqrt((x - 0.5) ^ 2 + (y - 0.5) ^ 2) end
+
+			local arrow = poly({ { 0.14, 0.06 }, { 0.14, 0.82 }, { 0.33, 0.64 }, { 0.47, 0.93 }, { 0.63, 0.86 }, { 0.49, 0.58 }, { 0.76, 0.57 } })
+			local openHand = strokes({
+				{ 0.43, 0.63, 0.6, 0.66, 0.18 }, { 0.36, 0.6, 0.31, 0.22, 0.065 }, { 0.47, 0.55, 0.47, 0.13, 0.065 },
+				{ 0.59, 0.56, 0.63, 0.18, 0.065 }, { 0.69, 0.63, 0.8, 0.34, 0.06 }, { 0.36, 0.73, 0.15, 0.55, 0.07 }, { 0.51, 0.76, 0.51, 0.88, 0.13 },
+			})
+			local closedHand = strokes({
+				{ 0.43, 0.62, 0.6, 0.64, 0.19 }, { 0.34, 0.52, 0.34, 0.4, 0.07 }, { 0.47, 0.48, 0.47, 0.36, 0.07 },
+				{ 0.6, 0.49, 0.6, 0.38, 0.07 }, { 0.71, 0.57, 0.72, 0.46, 0.065 }, { 0.27, 0.64, 0.34, 0.75, 0.08 }, { 0.51, 0.74, 0.51, 0.87, 0.13 },
+			})
+			local white = Color3.new(1, 1, 1)
+			local function accentColor() return hex(SWI[win.Theme.accent][3]) end
+
+			-- hx, hy = point qui clique dans l'icône (0 à 1)
+			local CURSORS = {
+				{ id = "arrow", shape = arrow, hx = 0.14, hy = 0.06 },
+				{ id = "neon", shape = arrow, hx = 0.14, hy = 0.06, color = accentColor },
+				{ id = "retro", image = "rbxasset://textures/ArrowFarCursor.png", shape = arrow, hx = 0.14, hy = 0.06 },
+				{ id = "gun", image = "rbxasset://textures/GunCursor.png", hx = 0.5, hy = 0.5, shape = function(x, y)
+					return (math.abs(x - 0.5) < 0.05 or math.abs(y - 0.5) < 0.05) and radius(x, y) > 0.12 and radius(x, y) < 0.42
+				end },
+				{ id = "pixel", hx = 0.2, hy = 0.1, shape = function(x, y) return arrow((math.floor(x * 9) + 0.5) / 9, (math.floor(y * 9) + 0.5) / 9) end },
+				{ id = "hand", shape = openHand, pressed = closedHand, hx = 0.47, hy = 0.2 },
+				{ id = "cross", hx = 0.5, hy = 0.5, shape = function(x, y)
+					local dx, dy = math.abs(x - 0.5), math.abs(y - 0.5)
+					return (dx < 0.05 and dy > 0.14 and dy < 0.44) or (dy < 0.05 and dx > 0.14 and dx < 0.44) or radius(x, y) < 0.06
+				end },
+				{ id = "dot", hx = 0.5, hy = 0.5, shape = function(x, y) return radius(x, y) < 0.19 end },
+				{ id = "ring", hx = 0.5, hy = 0.5, shape = function(x, y) local r = radius(x, y) return (r > 0.29 and r < 0.39) or r < 0.07 end },
+				{ id = "scope", hx = 0.5, hy = 0.5, color = function() return Color3.fromRGB(90, 255, 140) end, shape = function(x, y)
+					local r = radius(x, y)
+					return (r > 0.3 and r < 0.37) or ((math.abs(x - 0.5) < 0.035 or math.abs(y - 0.5) < 0.035) and r < 0.46 and r > 0.09)
+				end },
+				{ id = "star", hx = 0.5, hy = 0.5, color = function() return Color3.fromRGB(255, 205, 50) end, shape = function(x, y) return inStar(x, y, 0.9) end },
+				{ id = "heart", hx = 0.5, hy = 0.3, color = function() return Color3.fromRGB(255, 110, 170) end, shape = function(x, y)
+					local a, b = (x - 0.5) * 2.7, (0.53 - y) * 2.7
+					return (a * a + b * b - 1) ^ 3 - a * a * b * b * b <= 0
+				end },
+				{ id = "sword", hx = 0.1, hy = 0.1, color = function() return Color3.fromRGB(170, 215, 255) end,
+					shape = strokes({ { 0.14, 0.14, 0.64, 0.64, 0.07 }, { 0.52, 0.76, 0.76, 0.52, 0.055 }, { 0.68, 0.68, 0.85, 0.85, 0.055 } }) },
+				{ id = "triangle", hx = 0.14, hy = 0.1, color = accentColor, shape = poly({ { 0.14, 0.1 }, { 0.86, 0.45 }, { 0.45, 0.86 } }) },
+				{ id = "diamond", hx = 0.5, hy = 0.5, color = function() return Color3.fromRGB(120, 230, 240) end,
+					shape = function(x, y) return math.abs(x - 0.5) + math.abs(y - 0.5) < 0.38 end },
+			}
+
+			local function paint(holder, size, shape, color)
+				for py = 0, size - 1 do
+					local start, level = 0, 0
+					for px = 0, size do
+						local cov = 0
+						if px < size then
+							for sx = 0, 2 do
+								for sy = 0, 2 do
+									if shape((px + (sx + 0.5) / 3) / size, (py + (sy + 0.5) / 3) / size) then cov = cov + 1 end
+								end
+							end
+						end
+						if cov ~= level then
+							if level > 0 then
+								raw(holder, "Frame", { Position = UDim2.fromOffset(start, py), Size = UDim2.fromOffset(px - start, 1),
+									BackgroundColor3 = color, BackgroundTransparency = 1 - level / 9, ZIndex = holder.ZIndex })
+							end
+							start, level = px, cov
+						end
+					end
+				end
+			end
+			-- contour noir puis remplissage
+			local function art(par, size, shape, color, z)
+				local d = 1.3 / size
+				local function fat(x, y)
+					return shape(x, y) or shape(x - d, y) or shape(x + d, y) or shape(x, y - d) or shape(x, y + d)
+				end
+				local h = raw(par, "Frame", { Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1, ZIndex = z })
+				local back = raw(h, "Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = z })
+				paint(back, size, fat, Color3.fromRGB(12, 12, 16))
+				local front = raw(h, "Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = z + 1 })
+				paint(front, size, shape, color)
+				return h
+			end
+
+			-- affichage du curseur choisi
+			local layer = mk("ScreenGui", { Name = "NoirUI_Cursor", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 100000, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, getParent())
+			local follow = raw(layer, "Frame", { Size = UDim2.fromOffset(1, 1), BackgroundTransparency = 1, Visible = false })
+			local iconBefore = UIS.MouseIconEnabled
+			local normal, down, active
+			local function apply(id)
+				follow:ClearAllChildren()
+				normal, down, active = nil, nil, nil
+				for _, c in ipairs(CURSORS) do
+					if c.id == id then active = c end
+				end
+				if not active or not UIS.MouseEnabled then
+					follow.Visible = false
+					UIS.MouseIconEnabled = iconBefore
+					return
+				end
+				local c = active
+				local color = c.color and c.color() or white
+				local function drawn(shape)
+					local h = art(follow, 30, shape, color, 2)
+					h.Position = UDim2.fromOffset(-c.hx * 30, -c.hy * 30)
+					return h
+				end
+				if c.image then
+					local img = raw(follow, "ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(64, 64), BackgroundTransparency = 1, Image = c.image })
+					normal = img
+					task.delay(2, function()
+						if active == c and not img.IsLoaded then
+							img.Visible = false
+							normal = drawn(c.shape)
+						end
+					end)
+				else
+					normal = drawn(c.shape)
+					if c.pressed then
+						down = drawn(c.pressed)
+						down.Visible = false
+					end
+				end
+				follow.Visible = true
+			end
+			win:Connect(RunService.RenderStepped, function()
+				if not active then return end
+				UIS.MouseIconEnabled = false
+				local m = UIS:GetMouseLocation()
+				follow.Position = UDim2.fromOffset(m.X, m.Y)
+				if down then
+					local pressed = UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+					down.Visible, normal.Visible = pressed, not pressed
+				end
+			end)
+			win:OnClose(function()
+				active = nil
+				UIS.MouseIconEnabled = iconBefore
+				layer:Destroy()
+			end)
+
+			-- la case repliable dans Settings
+			local box = st:AddBox({ Title = "Curseurs", Desc = "Coche le curseur que tu veux", Switch = false, Folded = true })
+			for _, ch in ipairs(st.Page:GetChildren()) do
+				if ch:IsA("GuiObject") and ch.LayoutOrder == st._n then ch.LayoutOrder = 100000 end
+			end
+			local grid = frame(box._c, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 1 })
+			mk("UIGridLayout", { CellSize = UDim2.fromOffset(46, 46), CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, grid)
+			local marks = {}
+			local function show()
+				for id, m in pairs(marks) do
+					local on = P.cursor == id
+					m.check.Visible = on
+					m.edge.Transparency = on and 0 or 1
+				end
+			end
+			local function choose(id)
+				P.cursor = id
+				apply(id)
+				show()
+				save()
+			end
+			local reset = button(box._c, "Remettre le curseur normal", { Size = UDim2.new(1, 0, 0, 30), LayoutOrder = 2 })
+			reset.MouseButton1Click:Connect(function() choose(nil) end)
+
+			local tiles = {}
+			for i, c in ipairs(CURSORS) do
+				local b = button(grid, "", { LayoutOrder = i })
+				local edge = stroke(b, K.white, 2, 1)
+				local badge = raw(b, "Frame", { AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -2, 1, -2), Size = UDim2.fromOffset(14, 14), BackgroundColor3 = white, ZIndex = 8, Visible = false })
+				round(badge, 4)
+				drawIcon(badge, "check", 9, K.dark, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), ZIndex = 9 })
+				marks[c.id] = { check = badge, edge = edge }
+				tiles[i] = b
+				b.MouseButton1Click:Connect(function() choose(P.cursor ~= c.id and c.id or nil) end)
+			end
+			show()
+			-- les aperçus se dessinent un par un pour ne pas bloquer le jeu
+			safe(function()
+				for i, c in ipairs(CURSORS) do
+					local h
+					if c.image then
+						h = raw(tiles[i], "ImageLabel", { Size = UDim2.fromOffset(44, 44), BackgroundTransparency = 1, Image = c.image, ZIndex = 2 })
+					else
+						h = art(tiles[i], 28, c.shape, c.color and c.color() or white, 2)
+					end
+					h.AnchorPoint, h.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5)
+					task.wait()
+				end
+			end)
+			apply(P.cursor)
+		end
 
 		repaint()
 		return win
