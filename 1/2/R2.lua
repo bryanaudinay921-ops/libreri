@@ -91,6 +91,7 @@ local NOIR_CONFIG = {
 	  AddBox{Title,Desc,Image,Switch,Default,Callback,Folded} -> carte qui contient les mêmes éléments
 	  Tous les éléments acceptent Icon = image (id ou fichier) affichée à gauche de la ligne.
 	  CreateWindow{Icon=...} : ton icône dans la barre de titre et la bulle. AddTab(nom, icone, tint) : icône d'onglet.
+	  CLIC DROIT : RightClick = { {Text="...", Callback=function() end} }   Win:AddContextAction{Text,Callback}
 	FENÊTRE : win:Notify{Title,Text,Duration}  win:SetStyle{...}  win:SetAccent(name)  win:Toggle()  win:Destroy()
 ]]
 local Players = game:GetService("Players")
@@ -1518,25 +1519,25 @@ do
 	local function youtubeCard(win, tab, url)
 		local c = card(tab, 150)
 		local sc = animate(c)
-		local banner = new("ImageLabel", { Size = UDim2.new(1, 0, 0, 78), BackgroundColor3 = Color3.fromRGB(255, 0, 0),
+		local banner = new("ImageLabel", { Size = UDim2.new(1, 0, 0, 78), BackgroundTransparency = 1,
 			BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop }, c)
 		new("UICorner", { CornerRadius = UDim.new(0, 12) }, banner)
 		local icon = new("ImageLabel", { Position = UDim2.fromOffset(12, 54), Size = UDim2.fromOffset(48, 48),
-			BackgroundColor3 = Color3.fromRGB(200, 0, 0), BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop, ZIndex = 2 }, c)
+			BackgroundColor3 = K.track, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Crop, ZIndex = 2 }, c)
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, icon)
 		stroke(icon, K.item, 3, 0)
-		local play = lbl(icon, "▶", 22, K.white, FONTB, { Size = UDim2.fromScale(1, 1), TextXAlignment = CENTER, ZIndex = 3 })
 		local name = lbl(c, CFG.YouTubeNom or "Ma chaîne YouTube", 14, K.text, FONTB, { Position = UDim2.fromOffset(12, 108), Size = UDim2.new(1, -24, 0, 18) })
 		lbl(c, CFG.YouTubeDescription or "Clique pour copier le lien", 11, K.sub, FONT, { Position = UDim2.fromOffset(12, 128), Size = UDim2.new(1, -24, 0, 16), TextTruncate = Enum.TextTruncate.AtEnd })
 
 		lively(c, sc)
 		c.MouseButton1Click:Connect(function() copy(win, url) end)
 
+		-- les ID de secours s'affichent d'abord, puis la récupération automatique les remplace si elle réussit
 		local manualIcon = resolveImage(CFG.YouTubeIcone)
 		local manualBanner = resolveImage(CFG.YouTubeBanniere)
-		if manualIcon ~= "" then icon.Image, play.Visible = manualIcon, false end
+		if manualIcon ~= "" then icon.Image = manualIcon end
 		if manualBanner ~= "" then banner.Image = manualBanner end
-		if RunService:IsStudio() or (manualIcon ~= "" and manualBanner ~= "") then return end
+		if RunService:IsStudio() then return end
 
 		safe(function()
 			local html = fetchPage(url):gsub("\\x(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
@@ -1552,33 +1553,29 @@ do
 			local title = html:match('<meta property="og:title" content="([^"]+)"')
 			if title then name.Text = readable((title:gsub("&#39;", "'"):gsub("&amp;", "&")), name.Text) end
 
-			if manualIcon == "" then
-				local avatar = html:match('<meta property="og:image" content="([^"]+)"')
-					or html:match('<link rel="image_src" href="([^"]+)"')
-					or html:match('"avatar":{"thumbnails":%[{"url":"([^"]+)"')
-				if avatar then
-					local img, why = getImage((avatar:gsub("=s%d+", "=s176")), "noir_yt_" .. key .. "_icon")
-					if img ~= "" then icon.Image, play.Visible = img, false else fail("icône : " .. why) end
-				else
-					fail(html == "" and "page non reçue" or "icône introuvable (vérifie le lien)")
-				end
+			local avatar = html:match('<meta property="og:image" content="([^"]+)"')
+				or html:match('<link rel="image_src" href="([^"]+)"')
+				or html:match('"avatar":{"thumbnails":%[{"url":"([^"]+)"')
+			if avatar then
+				local img, why = getImage((avatar:gsub("=s%d+", "=s176")), "noir_yt_" .. key .. "_icon")
+				if img ~= "" then icon.Image = img else fail("icône : " .. why) end
+			else
+				fail(html == "" and "page non reçue" or "icône introuvable (vérifie le lien)")
 			end
 
-			if manualBanner == "" then
-				local pos = html:find('"imageBannerViewModel"', 1, true) or html:find('"banner":{"thumbnails"', 1, true)
-				local best
-				if pos then
-					for u in html:sub(pos, pos + 6000):gmatch('"url":"(https://yt3[^"]+)"') do
-						best = best or u
-						if u:find("=w1060", 1, true) then best = u break end
-					end
+			local pos = html:find('"imageBannerViewModel"', 1, true) or html:find('"banner":{"thumbnails"', 1, true)
+			local best
+			if pos then
+				for u in html:sub(pos, pos + 6000):gmatch('"url":"(https://yt3[^"]+)"') do
+					best = best or u
+					if u:find("=w1060", 1, true) then best = u break end
 				end
-				if best then
-					local img, why = getImage((best:gsub("=w%d+", "=w1024")), "noir_yt_" .. key .. "_banner")
-					if img ~= "" then banner.Image = img else fail("bannière : " .. why) end
-				else
-					fail("bannière introuvable dans la page")
-				end
+			end
+			if best then
+				local img, why = getImage((best:gsub("=w%d+", "=w1024")), "noir_yt_" .. key .. "_banner")
+				if img ~= "" then banner.Image = img else fail("bannière : " .. why) end
+			else
+				fail("bannière introuvable dans la page")
 			end
 
 			if #problems > 0 then
@@ -1824,10 +1821,9 @@ do
 			gui.Bubble:FindFirstChildOfClass("UIStroke").Enabled = false
 		end
 
-		-- fond
+		-- fond (les couleurs se règlent maintenant avec le sélecteur, plus bas dans le script)
 		local bg = X.bg or { 11, 11, 15 }
-		local function paintBg() main.BackgroundColor3 = Color3.fromRGB(bg[1], bg[2], bg[3]) end
-		paintBg()
+		main.BackgroundColor3 = Color3.fromRGB(bg[1], bg[2], bg[3])
 
 		-- contour
 		local line = main:FindFirstChildOfClass("UIStroke")
@@ -1921,34 +1917,6 @@ do
 		-- PARAMÈTRES en plus (l'icône et le titre n'y sont pas)
 		local s = win.SettingsTab
 		if s then
-			s:AddSection("Fond")
-			local sliders = {}
-			for i, n in ipairs({ "Rouge", "Vert", "Bleu" }) do
-				sliders[i] = s:AddSlider({ Text = n, Min = 0, Max = 255, Default = bg[i], Callback = function(v)
-					bg = { bg[1], bg[2], bg[3] }
-					bg[i] = v
-					X.bg, dirty = bg, true
-					paintBg()
-				end })
-			end
-			X.colors = X.colors or {}
-			local function names()
-				local t = {}
-				for i, c in ipairs(X.colors) do t[i] = i .. ". " .. c[1] .. ", " .. c[2] .. ", " .. c[3] end
-				return t
-			end
-			local mine
-			s:AddButton({ Text = "Enregistrer cette couleur", Callback = function()
-				X.colors[#X.colors + 1] = { bg[1], bg[2], bg[3] }
-				save()
-				mine:Refresh(names())
-			end })
-			mine = s:AddDropdown({ Text = "Mes couleurs", Options = names(), Callback = function(v)
-				local c = X.colors[tonumber(tostring(v):match("^%d+")) or 0]
-				if not c then return end
-				for i = 1, 3 do sliders[i]:Set(c[i]) end
-				save()
-			end })
 			s:AddSection("Contour et texte")
 			s:AddDropdown({ Text = "Contour", Options = { "Discret", "Accent", "Aucun" }, Default = X.outline or "Discret",
 				Callback = function(v) X.outline = v paintLine() save() end })
@@ -1974,6 +1942,747 @@ do
 			home:Select()
 		end
 		allFonts()
+		return win
+	end
+end
+
+---------------------------------------------------------------------
+-- AJOUTS NOIRUI 2  (couleurs, accueil, idées de son, clic droit)
+---------------------------------------------------------------------
+do
+	-- TES SONS PRÉDÉFINIS : Son = ID audio Roblox, Image = ID image (ou "")
+	local CATALOGUE = {
+		-- { Nom = "Mon son", Son = "1234567890", Image = "" },
+	}
+	local LARGEUR_CARTE = 282 -- taille fixe des cartes de l'accueil
+
+	local YELLOW = Color3.fromRGB(255, 205, 50)
+
+	local function mk(cls, props, par) return new(cls, props, par) end
+	local function round(o, r) mk("UICorner", { CornerRadius = UDim.new(0, r or 8) }, o) return o end
+	local function frame(par, props)
+		props.BorderSizePixel = 0
+		return mk("Frame", props, par)
+	end
+	-- "raw" = couleur à ne jamais repeindre (aperçus, dégradés du sélecteur)
+	local function raw(par, cls, props)
+		local o = Instance.new(cls)
+		o:SetAttribute("nX", true)
+		for k, v in pairs(props) do o[k] = v end
+		o.BorderSizePixel = 0
+		o.Parent = par
+		return o
+	end
+	local function button(par, text, props)
+		local b = mk("TextButton", {
+			Text = text, AutoButtonColor = true, BackgroundColor3 = K.item2, BorderSizePixel = 0,
+			TextColor3 = K.text, Font = FONTM, TextSize = 12,
+		})
+		for k, v in pairs(props or {}) do b[k] = v end
+		b.Parent = par
+		round(b, 8)
+		return b
+	end
+	local function input(par, placeholder, props)
+		local t = mk("TextBox", {
+			Text = "", PlaceholderText = placeholder, PlaceholderColor3 = Color3.fromRGB(110, 110, 124),
+			BackgroundColor3 = K.track, BorderSizePixel = 0, TextColor3 = K.text, Font = FONT, TextSize = 12,
+			ClearTextOnFocus = false, ClipsDescendants = true,
+		})
+		for k, v in pairs(props or {}) do t[k] = v end
+		t.Parent = par
+		round(t, 8)
+		return t
+	end
+	local function list(par, pad, horizontal)
+		return mk("UIListLayout", {
+			Padding = UDim.new(0, pad or 6), SortOrder = Enum.SortOrder.LayoutOrder,
+			FillDirection = horizontal and Enum.FillDirection.Horizontal or Enum.FillDirection.Vertical,
+		}, par)
+	end
+	-- carte à hauteur automatique, ajoutée à la suite dans un onglet
+	local function panel(tab)
+		tab._n = tab._n + 1
+		local p = frame(tab._c, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = K.item, LayoutOrder = tab._n })
+		round(p, 12)
+		stroke(p, K.line, 1, 0.92)
+		mk("UIPadding", { PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 10), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, p)
+		list(p, 8)
+		return p
+	end
+	local function row(par, h, order)
+		return frame(par, { Size = UDim2.new(1, 0, 0, h), BackgroundTransparency = 1, LayoutOrder = order })
+	end
+	local function toHex(c) return c:ToHex() end
+	local function fromHex(h)
+		local ok, c = pcall(Color3.fromHex, h)
+		if ok then return c end
+	end
+	local function readJSON(name)
+		if not (isfile and readfile) then return nil end
+		local ok, d = pcall(function()
+			if isfile(name) then return HttpService:JSONDecode(readfile(name)) end
+		end)
+		if ok and type(d) == "table" then return d end
+	end
+
+	local previousCreate = Library.CreateWindow
+	function Library:CreateWindow(userOptions)
+		local win = previousCreate(self, userOptions)
+		local gui = win.Gui
+		local main = gui.Window
+		local file = "NoirUI_" .. (((userOptions or {}).Title or "Noir UI"):gsub("[^%w]", "")) .. "_plus.json"
+		local P = readJSON(file) or {}
+		P.colors = P.colors or {}
+		P.presets = P.presets or {}
+		P.sounds = P.sounds or {}
+		P.favs = P.favs or {}
+		local function save()
+			if writefile then pcall(function() writefile(file, HttpService:JSONEncode(P)) end) end
+		end
+
+		local tabByName = {}
+		for _, t in ipairs(win.Tabs) do tabByName[t.Name] = t end
+
+		-----------------------------------------------------------------
+		-- Glisser (sélecteur de couleur et barres du lecteur)
+		-----------------------------------------------------------------
+		local drag, dragPage
+		local function draggable(obj, page, fn)
+			obj.InputBegan:Connect(function(i)
+				if isPointer(i) then
+					drag, dragPage = fn, page
+					page.ScrollingEnabled = false
+					fn(i.Position)
+				end
+			end)
+		end
+		win:Connect(UIS.InputChanged, function(i)
+			if drag and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+				drag(i.Position)
+			end
+		end)
+		win:Connect(UIS.InputEnded, function(i)
+			if drag and isPointer(i) then
+				drag = nil
+				dragPage.ScrollingEnabled = true
+				save()
+			end
+		end)
+
+		-----------------------------------------------------------------
+		-- Couleurs en direct
+		-----------------------------------------------------------------
+		local BG_KEYS = { "bg", "item", "item2", "track" }
+		local DEFAULTS = { bg = main.BackgroundColor3, item = K.item, item2 = K.item2, text = K.text, sub = K.sub, line = K.line }
+		local function filled(o)
+			local g = o and o:FindFirstChildOfClass("UIGradient")
+			return g ~= nil and g.Enabled
+		end
+		local function tag(d)
+			if not d:IsA("GuiObject") or d:GetAttribute("nX") or d:GetAttribute("nB") then return end
+			for _, k in ipairs(BG_KEYS) do
+				if d.BackgroundColor3 == K[k] then d:SetAttribute("nB", k) return end
+			end
+		end
+		main:SetAttribute("nB", "bg")
+		K.bg = main.BackgroundColor3
+		for _, d in ipairs(gui:GetDescendants()) do tag(d) end
+		win:Connect(gui.DescendantAdded, tag)
+
+		local function repaint()
+			for _, d in ipairs(gui:GetDescendants()) do
+				local k = d:GetAttribute("nB")
+				if k and not filled(d) then d.BackgroundColor3 = K[k] end
+			end
+			if win.CurrentTab then win.CurrentTab.Button.TextColor3 = K.text end
+		end
+
+		local line = main:FindFirstChildOfClass("UIStroke")
+		local function paintLine()
+			local g = line:FindFirstChildOfClass("UIGradient")
+			local c = P.line and fromHex(P.line)
+			if c and not (g and g.Enabled) and line.Color ~= c then line.Color = c end
+		end
+		win:Connect(line:GetPropertyChangedSignal("Color"), paintLine)
+
+		local function setColor(key, c)
+			if key == "line" then
+				P.line = toHex(c)
+				paintLine()
+				return
+			end
+			local old = K[key]
+			K[key] = c
+			P[key] = toHex(c)
+			if key == "text" or key == "sub" then
+				for _, d in ipairs(gui:GetDescendants()) do
+					if (d:IsA("TextLabel") or d:IsA("TextButton") or d:IsA("TextBox")) and d.TextColor3 == old then
+						d.TextColor3 = c
+					end
+				end
+			end
+			repaint()
+		end
+		local function getColor(key)
+			if key == "line" then return (P.line and fromHex(P.line)) or line.Color end
+			return K[key]
+		end
+
+		-----------------------------------------------------------------
+		-- Accent : la carte du site suit enfin la couleur choisie
+		-----------------------------------------------------------------
+		local home = tabByName["Accueil"]
+		local function refreshAccent()
+			if not home then return end
+			local s = SWI[win.Theme.accent]
+			local seq = ColorSequence.new(hex(s[2]), hex(s[3]))
+			for _, d in ipairs(home.Page:GetDescendants()) do
+				if d:IsA("TextLabel") and (d.Text == "Visiter" or d.Text == "Lien copié !") then
+					local pill = d.Parent
+					local card = pill.Parent
+					local g = pill:FindFirstChildOfClass("UIGradient")
+					if g then
+						g.Color = seq
+						local st = card:FindFirstChildOfClass("UIStroke")
+						local sg = st and st:FindFirstChildOfClass("UIGradient")
+						if sg then sg.Color = seq end
+					end
+				end
+			end
+		end
+		local previousStyle = win.SetStyle
+		function win:SetStyle(t)
+			previousStyle(self, t)
+			refreshAccent()
+			repaint()
+			paintLine()
+		end
+
+		-----------------------------------------------------------------
+		-- SETTINGS : sélecteur de couleurs, sauvegardes, bouton en bas
+		-----------------------------------------------------------------
+		local st = win.SettingsTab
+		if st then
+			local page = st.Page
+			st:AddSection("Couleurs")
+			local box = panel(st)
+			local KEYS = { { "bg", "Fond" }, { "item", "Cartes" }, { "item2", "Cadres" }, { "text", "Texte" }, { "sub", "Texte 2" }, { "line", "Contour" } }
+			local current = "bg"
+			local h, s, v = getColor(current):ToHSV()
+			local chips = {}
+
+			local chipRow = row(box, 56, 1)
+			mk("UIGridLayout", { CellSize = UDim2.new(0.333, -4, 0, 26), CellPadding = UDim2.fromOffset(5, 4), SortOrder = Enum.SortOrder.LayoutOrder }, chipRow)
+
+			local sv = raw(box, "Frame", { Size = UDim2.new(1, 0, 0, 110), LayoutOrder = 2 })
+			round(sv, 8)
+			local white = raw(sv, "Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = K.white })
+			round(white, 8)
+			mk("UIGradient", { Transparency = NumberSequence.new(0, 1) }, white)
+			local black = raw(sv, "Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), ZIndex = 2 })
+			round(black, 8)
+			mk("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(1, 0) }, black)
+			local cursor = raw(sv, "Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(10, 10), BackgroundTransparency = 1, ZIndex = 3 })
+			round(cursor, 5)
+			stroke(cursor, K.white, 2, 0)
+
+			local hue = raw(box, "Frame", { Size = UDim2.new(1, 0, 0, 14), BackgroundColor3 = K.white, LayoutOrder = 3 })
+			round(hue, 7)
+			local points = {}
+			for i = 0, 6 do points[#points + 1] = ColorSequenceKeypoint.new(i / 6, Color3.fromHSV(i / 6 % 1, 1, 1)) end
+			mk("UIGradient", { Color = ColorSequence.new(points) }, hue)
+			local hueMark = raw(hue, "Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(6, 18), BackgroundColor3 = K.white })
+			stroke(hueMark, Color3.new(0, 0, 0), 1, 0.3)
+
+			local rgb = {}
+			local refresh
+			for i, n in ipairs({ "R", "V", "B" }) do
+				local r = row(box, 16, 3 + i)
+				lbl(r, n, 11, K.sub, FONTB, { Size = UDim2.fromOffset(14, 16) })
+				local track = raw(r, "Frame", { Position = UDim2.fromOffset(18, 4), Size = UDim2.new(1, -52, 0, 8), BackgroundColor3 = K.white })
+				round(track, 4)
+				local grad = mk("UIGradient", {}, track)
+				local mark = raw(track, "Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(6, 14), BackgroundColor3 = K.white })
+				stroke(mark, Color3.new(0, 0, 0), 1, 0.3)
+				local val = lbl(r, "", 11, K.sub, FONTM, { Position = UDim2.new(1, -30, 0, 0), Size = UDim2.fromOffset(30, 16), TextXAlignment = RIGHT })
+				rgb[i] = { grad = grad, mark = mark, val = val }
+				draggable(track, page, function(pos)
+					local c = getColor(current)
+					local t = { c.R, c.G, c.B }
+					t[i] = clamp((pos.X - track.AbsolutePosition.X) / math.max(1, track.AbsoluteSize.X), 0, 1)
+					local n2 = Color3.new(t[1], t[2], t[3])
+					h, s, v = n2:ToHSV()
+					setColor(current, n2)
+					refresh()
+				end)
+			end
+
+			local hexRow = row(box, 28, 7)
+			local preview = raw(hexRow, "Frame", { Size = UDim2.fromOffset(28, 28), BackgroundColor3 = K.white })
+			round(preview, 8)
+			stroke(preview, K.white, 1, 0.7)
+			local hexBox = input(hexRow, "#RRGGBB", { Position = UDim2.fromOffset(36, 0), Size = UDim2.new(1, -36, 1, 0) })
+
+			function refresh()
+				local c = getColor(current)
+				sv.BackgroundColor3 = Color3.fromHSV(h, 1, 1)
+				cursor.Position = UDim2.fromScale(s, 1 - v)
+				hueMark.Position = UDim2.fromScale(h, 0.5)
+				preview.BackgroundColor3 = c
+				hexBox.Text = "#" .. toHex(c):upper()
+				local t = { c.R, c.G, c.B }
+				for i = 1, 3 do
+					local a, b = { t[1], t[2], t[3] }, { t[1], t[2], t[3] }
+					a[i], b[i] = 0, 1
+					rgb[i].grad.Color = ColorSequence.new(Color3.new(a[1], a[2], a[3]), Color3.new(b[1], b[2], b[3]))
+					rgb[i].mark.Position = UDim2.fromScale(t[i], 0.5)
+					rgb[i].val.Text = tostring(math.floor(t[i] * 255 + 0.5))
+				end
+				for k, chip in pairs(chips) do chip.st.Transparency = (k == current) and 0.1 or 1 end
+			end
+			local function select(k)
+				current = k
+				h, s, v = getColor(k):ToHSV()
+				refresh()
+			end
+			for i, k in ipairs(KEYS) do
+				local b = button(chipRow, k[2], { LayoutOrder = i })
+				chips[k[1]] = { st = stroke(b, K.white, 1.5, 1) }
+				chips[k[1]].st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+				b.MouseButton1Click:Connect(function() select(k[1]) end)
+			end
+			local function fromPicker()
+				setColor(current, Color3.fromHSV(h, s, v))
+				refresh()
+			end
+			draggable(black, page, function(pos)
+				s = clamp((pos.X - sv.AbsolutePosition.X) / math.max(1, sv.AbsoluteSize.X), 0, 1)
+				v = 1 - clamp((pos.Y - sv.AbsolutePosition.Y) / math.max(1, sv.AbsoluteSize.Y), 0, 1)
+				fromPicker()
+			end)
+			draggable(hue, page, function(pos)
+				h = clamp((pos.X - hue.AbsolutePosition.X) / math.max(1, hue.AbsoluteSize.X), 0, 0.999)
+				fromPicker()
+			end)
+			hexBox.FocusLost:Connect(function()
+				local c = fromHex((hexBox.Text:gsub("#", "")))
+				if c then
+					h, s, v = c:ToHSV()
+					setColor(current, c)
+					save()
+				end
+				refresh()
+			end)
+
+			-- Mes thèmes (toutes les couleurs, avec un nom)
+			st:AddSection("Mes couleurs enregistrées")
+			local presets = panel(st)
+			local top = row(presets, 28, 1)
+			local nameBox = input(top, "Nom du thème", { Size = UDim2.new(1, -106, 1, 0) })
+			local add = button(top, "Enregistrer", { Position = UDim2.new(1, -100, 0, 0), Size = UDim2.new(0, 100, 1, 0) })
+			local holder = frame(presets, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 2 })
+			list(holder, 4)
+			local function drawPresets()
+				for _, ch in ipairs(holder:GetChildren()) do
+					if ch:IsA("Frame") then ch:Destroy() end
+				end
+				for i, pr in ipairs(P.presets) do
+					local r = row(holder, 28, i)
+					local dot = raw(r, "Frame", { Position = UDim2.fromOffset(0, 4), Size = UDim2.fromOffset(20, 20), BackgroundColor3 = fromHex(pr.bg) or K.bg })
+					round(dot, 10)
+					stroke(dot, K.white, 1, 0.6)
+					local use = button(r, pr.name, { Position = UDim2.fromOffset(26, 0), Size = UDim2.new(1, -60, 1, 0), TextTruncate = Enum.TextTruncate.AtEnd })
+					local del = button(r, "X", { Position = UDim2.new(1, -28, 0, 0), Size = UDim2.fromOffset(28, 28) })
+					use.MouseButton1Click:Connect(function()
+						for _, k in ipairs(KEYS) do
+							local c = pr[k[1]] and fromHex(pr[k[1]])
+							if c then setColor(k[1], c) end
+						end
+						select(current)
+						save()
+					end)
+					del.MouseButton1Click:Connect(function()
+						table.remove(P.presets, i)
+						save()
+						drawPresets()
+					end)
+				end
+			end
+			add.MouseButton1Click:Connect(function()
+				local pr = { name = nameBox.Text ~= "" and nameBox.Text or ("Thème " .. (#P.presets + 1)) }
+				for _, k in ipairs(KEYS) do pr[k[1]] = toHex(getColor(k[1])) end
+				P.presets[#P.presets + 1] = pr
+				nameBox.Text = ""
+				save()
+				drawPresets()
+			end)
+			st:AddButton({ Text = "Remettre les couleurs d'origine", Callback = function()
+				for _, k in ipairs(KEYS) do setColor(k[1], DEFAULTS[k[1]]) end
+				P.bg, P.item, P.item2, P.text, P.sub, P.line = nil, nil, nil, nil, nil, nil
+				select(current)
+				save()
+			end })
+			drawPresets()
+
+			for _, k in ipairs(KEYS) do
+				local c = P[k[1]] and fromHex(P[k[1]])
+				if c then setColor(k[1], c) end
+			end
+			select("bg")
+
+			-- "Unload UI" tout en bas
+			for _, ch in ipairs(page:GetChildren()) do
+				for _, d in ipairs(ch:GetChildren()) do
+					if d:IsA("TextLabel") and d.Text == "Unload UI" then ch.LayoutOrder = 100001 end
+				end
+			end
+		end
+
+		-----------------------------------------------------------------
+		-- ACCUEIL : cartes à taille fixe + YouTube sans rouge
+		-----------------------------------------------------------------
+		if home then
+			local holders = {}
+			for _, ch in ipairs(home.Page:GetChildren()) do
+				if ch:IsA("Frame") and ch:FindFirstChildOfClass("TextButton") then holders[#holders + 1] = ch end
+			end
+			table.sort(holders, function(a, b) return a.LayoutOrder < b.LayoutOrder end)
+			if #holders > 0 then
+				local grid = frame(home.Page, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = holders[1].LayoutOrder })
+				local layout = list(grid, 8, true)
+				layout.Wraps = true
+				for _, c in ipairs(holders) do c.Parent = grid end
+				local function fit()
+					local avail = home.Page.AbsoluteSize.X - 26
+					local w = avail > 0 and math.min(LARGEUR_CARTE, avail) or LARGEUR_CARTE
+					for _, c in ipairs(holders) do c.Size = UDim2.fromOffset(w, c.Size.Y.Offset) end
+				end
+				win:Connect(home.Page:GetPropertyChangedSignal("AbsoluteSize"), fit)
+				fit()
+			end
+			local red, darkRed = Color3.fromRGB(255, 0, 0), Color3.fromRGB(200, 0, 0)
+			for _, d in ipairs(home.Page:GetDescendants()) do
+				if d:IsA("ImageLabel") and (d.BackgroundColor3 == red or d.BackgroundColor3 == darkRed) then
+					d.BackgroundTransparency = 1
+					for _, l in ipairs(d:GetChildren()) do
+						if l:IsA("TextLabel") then l.TextTransparency = 1 end
+					end
+				end
+			end
+			refreshAccent()
+		end
+
+		-----------------------------------------------------------------
+		-- IDÉES DE SON : catalogue, favoris, lecteur
+		-----------------------------------------------------------------
+		if home then
+			local page = home.Page
+			local SoundService = game:GetService("SoundService")
+			local sound = mk("Sound", { Name = "NoirUI_Son", Volume = P.volume or 0.5 }, SoundService)
+			local eq = mk("EqualizerSoundEffect", { Enabled = false, LowGain = 10, MidGain = -2, HighGain = -4 }, sound)
+			local reverb = mk("ReverbSoundEffect", { Enabled = false, DecayTime = 2.5 }, sound)
+			local echo = mk("EchoSoundEffect", { Enabled = false, Delay = 0.25, Feedback = 0.3 }, sound)
+			win:OnClose(function() sound:Destroy() end)
+
+			local function soundId(x)
+				x = tostring(x or "")
+				if x:match("^%d+$") then return "rbxassetid://" .. x end
+				return resolveImage(x) -- fichier local de l'exécuteur
+			end
+			local function findImage(name, id)
+				for _, src in ipairs({ CATALOGUE, P.sounds }) do
+					for _, e in ipairs(src) do
+						if e.Image and e.Image ~= "" and (e.Son == id or e.Nom:lower() == name:lower()) then return e.Image end
+					end
+				end
+				return ""
+			end
+
+			home:AddSection("Idées de son")
+			local box = panel(home)
+			local f1 = row(box, 28, 1)
+			local nameIn = input(f1, "Nom de l'idée", { Size = UDim2.new(1, 0, 1, 0) })
+			local f2 = row(box, 28, 2)
+			local idIn = input(f2, "ID du son", { Size = UDim2.new(0.5, -3, 1, 0) })
+			local imgIn = input(f2, "ID image (facultatif)", { Position = UDim2.new(0.5, 3, 0, 0), Size = UDim2.new(0.5, -3, 1, 0) })
+			local addBtn = button(box, "Enregistrer l'idée", { Size = UDim2.new(1, 0, 0, 28), LayoutOrder = 3 })
+			local rows = mk("ScrollingFrame", {
+				Size = UDim2.new(1, 0, 0, 0), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
+				CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, LayoutOrder = 4,
+			}, box)
+			list(rows, 4)
+
+			local now = lbl(box, "Aucun son choisi", 12, K.text, FONTB, { Size = UDim2.new(1, 0, 0, 16), LayoutOrder = 5, TextTruncate = Enum.TextTruncate.AtEnd })
+			local seekRow = row(box, 14, 6)
+			local seek = frame(seekRow, { Position = UDim2.fromOffset(0, 4), Size = UDim2.new(1, 0, 0, 6), BackgroundColor3 = K.track })
+			round(seek, 3)
+			local fill = raw(seek, "Frame", { Size = UDim2.new(0, 0, 1, 0), BackgroundColor3 = K.white })
+			round(fill, 3)
+			local seekHit = frame(seekRow, { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Active = true })
+			local timeLbl = lbl(box, "0:00 / 0:00", 11, K.sub, FONTM, { Size = UDim2.new(1, 0, 0, 14), LayoutOrder = 7, TextXAlignment = CENTER })
+
+			local controls = row(box, 30, 8)
+			list(controls, 6, true).HorizontalAlignment = Enum.HorizontalAlignment.Center
+			local back = button(controls, "-10", { Size = UDim2.fromOffset(40, 30), LayoutOrder = 1 })
+			local playBtn = button(controls, "▶", { Size = UDim2.fromOffset(52, 30), LayoutOrder = 2, TextSize = 15 })
+			local fwd = button(controls, "+10", { Size = UDim2.fromOffset(40, 30), LayoutOrder = 3 })
+			local gear = button(controls, "⚙", { Size = UDim2.fromOffset(34, 30), LayoutOrder = 4, TextSize = 16 })
+
+			local volRow = row(box, 16, 9)
+			lbl(volRow, "Volume", 11, K.sub, FONTM, { Size = UDim2.fromOffset(50, 16) })
+			local vol = frame(volRow, { Position = UDim2.fromOffset(56, 5), Size = UDim2.new(1, -60, 0, 6), BackgroundColor3 = K.track, Active = true })
+			round(vol, 3)
+			local volFill = raw(vol, "Frame", { Size = UDim2.fromScale(clamp((P.volume or 0.5), 0, 1), 1), BackgroundColor3 = K.white })
+			round(volFill, 3)
+
+			local opts = row(box, 92, 10)
+			opts.Visible = false
+			mk("UIGridLayout", { CellSize = UDim2.new(0.5, -3, 0, 26), CellPadding = UDim2.fromOffset(5, 6), SortOrder = Enum.SortOrder.LayoutOrder }, opts)
+			P.fx = P.fx or {}
+			local function toggleFx(order, text, key, apply)
+				local b = button(opts, "", { LayoutOrder = order })
+				local function show()
+					b.Text = text .. (P.fx[key] and " : ON" or " : OFF")
+					apply(P.fx[key] == true)
+				end
+				b.MouseButton1Click:Connect(function()
+					P.fx[key] = not P.fx[key]
+					show()
+					save()
+				end)
+				show()
+			end
+			toggleFx(1, "Caisson", "bass", function(on) eq.Enabled = on end)
+			toggleFx(2, "Salle", "reverb", function(on) reverb.Enabled = on end)
+			toggleFx(3, "Écho", "echo", function(on) echo.Enabled = on end)
+			toggleFx(4, "Boucle", "loop", function(on) sound.Looped = on end)
+			local speeds, si = { 1, 1.25, 1.5, 2, 0.5, 0.75 }, 1
+			local speed = button(opts, "Vitesse : x1", { LayoutOrder = 5 })
+			speed.MouseButton1Click:Connect(function()
+				si = si % #speeds + 1
+				sound.PlaybackSpeed = speeds[si]
+				speed.Text = "Vitesse : x" .. speeds[si]
+			end)
+			gear.MouseButton1Click:Connect(function() opts.Visible = not opts.Visible end)
+
+			local chosen
+			local function play(e)
+				chosen = e
+				sound:Stop()
+				sound.SoundId = soundId(e.Son)
+				sound.TimePosition = 0
+				sound:Play()
+				now.Text = e.Nom
+			end
+			playBtn.MouseButton1Click:Connect(function()
+				if not chosen then return end
+				if sound.IsPlaying then sound:Pause()
+				elseif sound.IsPaused then sound:Resume()
+				else sound:Play() end
+			end)
+			local function jump(t)
+				if sound.TimeLength > 0 then sound.TimePosition = clamp(t, 0, math.max(0, sound.TimeLength - 0.1)) end
+			end
+			back.MouseButton1Click:Connect(function() jump(sound.TimePosition - 10) end)
+			fwd.MouseButton1Click:Connect(function() jump(sound.TimePosition + 10) end)
+			draggable(seekHit, page, function(pos)
+				jump((pos.X - seek.AbsolutePosition.X) / math.max(1, seek.AbsoluteSize.X) * sound.TimeLength)
+			end)
+			draggable(vol, page, function(pos)
+				P.volume = clamp((pos.X - vol.AbsolutePosition.X) / math.max(1, vol.AbsoluteSize.X), 0, 1)
+				sound.Volume = P.volume
+				volFill.Size = UDim2.fromScale(P.volume, 1)
+			end)
+			local function clock(t) return string.format("%d:%02d", math.floor(t / 60), math.floor(t % 60)) end
+			win:Loop(0.2, function()
+				local len = sound.TimeLength
+				fill.Size = UDim2.new(len > 0 and clamp(sound.TimePosition / len, 0, 1) or 0, 0, 1, 0)
+				timeLbl.Text = clock(sound.TimePosition) .. " / " .. clock(len)
+				playBtn.Text = sound.IsPlaying and "II" or "▶"
+			end)
+
+			local function draw()
+				for _, ch in ipairs(rows:GetChildren()) do
+					if ch:IsA("Frame") then ch:Destroy() end
+				end
+				local all = {}
+				for _, e in ipairs(CATALOGUE) do all[#all + 1] = { e = e } end
+				for i, e in ipairs(P.sounds) do all[#all + 1] = { e = e, mine = i } end
+				for i, item in ipairs(all) do
+					item.key = item.e.Nom .. "|" .. item.e.Son
+					item.order = (P.favs[item.key] and 0 or 1000) + i
+				end
+				rows.Size = UDim2.new(1, 0, 0, math.min(#all, 4) * 40)
+				for _, item in ipairs(all) do
+					local e = item.e
+					local r = frame(rows, { Size = UDim2.new(1, -6, 0, 36), BackgroundColor3 = K.item2, LayoutOrder = item.order })
+					round(r, 8)
+					local img = (e.Image ~= "" and e.Image) or findImage(e.Nom, e.Son)
+					local x = 8
+					if img and img ~= "" then
+						local il = mk("ImageLabel", { Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(28, 28), BackgroundTransparency = 1, Image = resolveImage(img), ScaleType = Enum.ScaleType.Crop }, r)
+						round(il, 6)
+						x = 38
+					end
+					local pick = mk("TextButton", { Text = e.Nom, BackgroundTransparency = 1, Position = UDim2.fromOffset(x, 0), Size = UDim2.new(1, -x - 60, 1, 0),
+						TextColor3 = K.text, Font = FONTM, TextSize = 12, TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd }, r)
+					local fav = P.favs[item.key]
+					local star = mk("TextButton", { Text = fav and "★" or "☆", BackgroundTransparency = 1, Position = UDim2.new(1, -56, 0, 0), Size = UDim2.fromOffset(28, 36),
+						TextColor3 = fav and YELLOW or K.sub, Font = FONTB, TextSize = 18 }, r)
+					pick.MouseButton1Click:Connect(function() play(e) end)
+					star.MouseButton1Click:Connect(function()
+						P.favs[item.key] = (not P.favs[item.key]) or nil
+						save()
+						draw()
+					end)
+					if item.mine then
+						local del = mk("TextButton", { Text = "X", BackgroundTransparency = 1, Position = UDim2.new(1, -28, 0, 0), Size = UDim2.fromOffset(28, 36),
+							TextColor3 = K.sub, Font = FONTB, TextSize = 12 }, r)
+						del.MouseButton1Click:Connect(function()
+							table.remove(P.sounds, item.mine)
+							save()
+							draw()
+						end)
+					end
+				end
+			end
+			addBtn.MouseButton1Click:Connect(function()
+				local n, id = nameIn.Text, (idIn.Text:gsub("^rbxassetid://", ""))
+				if n == "" or id == "" then
+					win:Notify({ Title = "Idée de son", Text = "Mets un nom et un ID de son." })
+					return
+				end
+				local img = imgIn.Text ~= "" and imgIn.Text or findImage(n, id)
+				P.sounds[#P.sounds + 1] = { Nom = n, Son = id, Image = img }
+				nameIn.Text, idIn.Text, imgIn.Text = "", "", ""
+				save()
+				draw()
+			end)
+			draw()
+		end
+
+		-----------------------------------------------------------------
+		-- CLIC DROIT (appui long sur mobile)
+		-----------------------------------------------------------------
+		local targets = setmetatable({}, { __mode = "k" })
+		local extra = {} -- actions ajoutées avec win:AddContextAction
+		function win:AddContextAction(a) extra[#extra + 1] = a end
+
+		local METHODS = { "AddButton", "AddToggle", "AddCheckbox", "AddSlider", "AddDropdown", "AddTextbox", "AddKeybind", "AddImageButton", "AddBox" }
+		local function wrap(container)
+			for _, m in ipairs(METHODS) do
+				local base = container[m]
+				if base then
+					container[m] = function(s2, o2)
+						local obj = base(s2, o2)
+						for _, ch in ipairs(s2._c:GetChildren()) do
+							if ch:IsA("GuiObject") and ch.LayoutOrder == s2._n then
+								targets[ch] = { text = o2.Text or o2.Title or m, actions = o2.RightClick }
+							end
+						end
+						if m == "AddBox" then wrap(obj) end
+						return obj
+					end
+				end
+			end
+		end
+		for _, t in ipairs(win.Tabs) do
+			if t ~= st then wrap(t) end
+		end
+		local previousTab = win.AddTab
+		function win:AddTab(...)
+			local t = previousTab(self, ...)
+			wrap(t)
+			return t
+		end
+
+		local menu
+		local function close()
+			if menu then menu:Destroy() menu = nil end
+		end
+		local function inside(o, p)
+			local a, z = o.AbsolutePosition, o.AbsoluteSize
+			return p.X >= a.X and p.Y >= a.Y and p.X <= a.X + z.X and p.Y <= a.Y + z.Y
+		end
+		local function shown(o)
+			while o and o ~= gui do
+				if o:IsA("GuiObject") and not o.Visible then return false end
+				o = o.Parent
+			end
+			return o == gui
+		end
+
+		local fps, frames, elapsed = 0, 0, 0
+		win:Connect(RunService.Heartbeat, function(dt)
+			frames, elapsed = frames + 1, elapsed + dt
+			if elapsed >= 0.5 then fps, frames, elapsed = math.floor(frames / elapsed + 0.5), 0, 0 end
+		end)
+
+		local function open(p)
+			close()
+			if not (main.Visible and inside(main, p)) then return end
+			local target, best = nil, math.huge
+			for o, info in pairs(targets) do
+				if o.Parent and shown(o) and inside(o, p) then
+					local area = o.AbsoluteSize.X * o.AbsoluteSize.Y
+					if area < best then target, best = info, area end
+				end
+			end
+			menu = frame(gui, { Size = UDim2.fromOffset(190, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = K.panel, ZIndex = 200, Active = true })
+			round(menu, 10)
+			stroke(menu, K.white, 1, 0.8)
+			mk("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6) }, menu)
+			list(menu, 3)
+			local n = 0
+			local function title(text)
+				n = n + 1
+				lbl(menu, text, 11, K.sub, FONTB, { Size = UDim2.new(1, 0, 0, 16), LayoutOrder = n, TextTruncate = Enum.TextTruncate.AtEnd })
+			end
+			local function action(a)
+				n = n + 1
+				local b = button(menu, a.Text or "Action", { Size = UDim2.new(1, 0, 0, 26), LayoutOrder = n })
+				b.MouseButton1Click:Connect(function()
+					close()
+					safe(a.Callback)
+				end)
+			end
+			if target then
+				title(target.text)
+				for _, a in ipairs(target.actions or {}) do action(a) end
+			end
+			for _, a in ipairs(extra) do
+				if not a.Target or (target and a.Target == target.text) then action(a) end
+			end
+			title("Statistiques")
+			title(fps .. " FPS  |  " .. getPing() .. " ms")
+			title(#Players:GetPlayers() .. " joueur(s) sur le serveur")
+			action({ Text = "Réduire en bulle", Callback = function() win:SetVisible(false) end })
+			local off, screen = gui.AbsolutePosition, gui.AbsoluteSize
+			local x, y = p.X - off.X, p.Y - off.Y
+			menu.Position = UDim2.fromOffset(math.min(x, screen.X - 196), math.min(y, screen.Y - menu.AbsoluteSize.Y - 6))
+		end
+
+		local rightStart
+		win:Connect(UIS.InputBegan, function(i)
+			if i.UserInputType == Enum.UserInputType.MouseButton2 then
+				rightStart = Vector2.new(i.Position.X, i.Position.Y)
+			elseif isPointer(i) and menu and not inside(menu, i.Position) then
+				close()
+			end
+		end)
+		win:Connect(UIS.InputEnded, function(i)
+			if i.UserInputType == Enum.UserInputType.MouseButton2 and rightStart then
+				local p = Vector2.new(i.Position.X, i.Position.Y)
+				if (p - rightStart).Magnitude < 8 then open(p) end
+				rightStart = nil
+			end
+		end)
+		win:Connect(UIS.TouchLongPress, function(positions, state)
+			if state == Enum.UserInputState.Begin and positions[1] and not drag then open(positions[1]) end
+		end)
+
+		repaint()
 		return win
 	end
 end
