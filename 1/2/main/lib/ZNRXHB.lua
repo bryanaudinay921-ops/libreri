@@ -1,9 +1,16 @@
 -- ID de ton icône (ex : "1234567890"). Vide = la lettre Z.
 local ICON_ID = "127834571883834"
 
--- Ton ancien fichier A1 (on y lit uniquement la liste des musiques).
--- Nom d'un fichier placé dans le dossier "workspace" de ton exécuteur, ou un lien https.
-local SOURCE_CATALOGUE = "ZNRXHB_A1.lua"
+------------------------------------------------------------------------------
+-- LISTE DES MUSIQUES : colle ci-dessous, EN ENTIER, ton tout premier script
+-- (entre la ligne "local function ANCIEN_SCRIPT()" et la ligne "end").
+------------------------------------------------------------------------------
+local function ANCIEN_SCRIPT()
+
+
+
+end
+------------------------------------------------------------------------------
 
 --[[ ZNRXHB A1 ]]
 
@@ -28,23 +35,23 @@ local ORDRE = {
 }
 
 local LANGUES = {
-    en = "Search a song or artist|All songs|Favorites|Playlist|Shuffle|Random loop|Categories|Ready|Playing|Paused|Loading|Error|No song playing|Pick a song from the list|Songs|Play all|Clear|No favorites yet. Press the star on a song.|Your playlist is empty. Press + on a song.|No song found. Try another word.|Added to favorites|Removed from favorites|Added to playlist|Removed from playlist|Playlist cleared|Download failed|Playback stopped|Random loop on|Random loop off|Epic|Beautiful|Video games|Movies and TV|Classical|Electronic|Sad|Memes|Seasonal|New|Best|Song list not found. Check SOURCE_CATALOGUE.",
-    fr = "Chercher un titre ou un artiste|Toutes les musiques|Favoris|Playlist|Aléatoire|Boucle aléatoire|Catégories|Prêt|En lecture|En pause|Chargement|Erreur|Aucune musique en cours|Choisis une musique dans la liste|Musiques|Tout lire|Vider|Aucun favori. Appuie sur l’étoile d’une musique.|Ta playlist est vide. Appuie sur + sur une musique.|Aucune musique trouvée. Essaie un autre mot.|Ajoutée aux favoris|Retirée des favoris|Ajoutée à la playlist|Retirée de la playlist|Playlist vidée|Téléchargement impossible|Lecture arrêtée|Boucle aléatoire activée|Boucle aléatoire désactivée|Épique|Beau|Jeux vidéo|Films et séries|Classique|Électro|Triste|Mèmes|Saisonnier|Nouveautés|Les meilleures|Liste des musiques introuvable. Vérifie SOURCE_CATALOGUE.",
-    es = "Buscar canción o artista|Todas las canciones|Favoritos|Lista|Aleatorio|Bucle aleatorio|Categorías|Listo|Reproduciendo|En pausa|Cargando|Error|Nada en reproducción|Elige una canción de la lista|Canciones|Reproducir todo|Vaciar|Sin favoritos. Pulsa la estrella de una canción.|Tu lista está vacía. Pulsa + en una canción.|No se encontró nada. Prueba otra palabra.|Añadida a favoritos|Quitada de favoritos|Añadida a la lista|Quitada de la lista|Lista vaciada|Error de descarga|Reproducción detenida|Bucle aleatorio activado|Bucle aleatorio desactivado|Épica|Bonita|Videojuegos|Cine y series|Clásica|Electrónica|Triste|Memes|De temporada|Novedades|Las mejores|No se encontró el catálogo. Revisa SOURCE_CATALOGUE.",
-    pt = "Buscar música ou artista|Todas as músicas|Favoritos|Playlist|Aleatório|Repetição aleatória|Categorias|Pronto|Tocando|Pausado|Carregando|Erro|Nenhuma música tocando|Escolha uma música na lista|Músicas|Tocar tudo|Limpar|Sem favoritos. Toque na estrela de uma música.|Sua playlist está vazia. Toque em + em uma música.|Nada encontrado. Tente outra palavra.|Adicionada aos favoritos|Removida dos favoritos|Adicionada à playlist|Removida da playlist|Playlist limpa|Falha no download|Reprodução parada|Repetição aleatória ativada|Repetição aleatória desativada|Épica|Bonita|Videogames|Filmes e séries|Clássica|Eletrônica|Triste|Memes|Sazonal|Novidades|Melhores|Lista de músicas não encontrada. Verifique SOURCE_CATALOGUE.",
-    de = "Titel oder Künstler suchen|Alle Titel|Favoriten|Playlist|Zufall|Zufallsschleife|Kategorien|Bereit|Spielt|Pausiert|Lädt|Fehler|Kein Titel läuft|Wähle einen Titel aus der Liste|Titel|Alle spielen|Leeren|Noch keine Favoriten. Drücke den Stern bei einem Titel.|Deine Playlist ist leer. Drücke + bei einem Titel.|Nichts gefunden. Versuche ein anderes Wort.|Zu Favoriten hinzugefügt|Aus Favoriten entfernt|Zur Playlist hinzugefügt|Aus Playlist entfernt|Playlist geleert|Download fehlgeschlagen|Wiedergabe gestoppt|Zufallsschleife an|Zufallsschleife aus|Episch|Schön|Videospiele|Filme und Serien|Klassik|Elektro|Traurig|Memes|Saisonal|Neu|Beste|Titelliste nicht gefunden. Prüfe SOURCE_CATALOGUE.",
-    it = "Cerca brano o artista|Tutti i brani|Preferiti|Playlist|Casuale|Ciclo casuale|Categorie|Pronto|In riproduzione|In pausa|Caricamento|Errore|Nessun brano in corso|Scegli un brano dalla lista|Brani|Riproduci tutto|Svuota|Nessun preferito. Premi la stella di un brano.|La playlist è vuota. Premi + su un brano.|Nessun risultato. Prova un’altra parola.|Aggiunto ai preferiti|Rimosso dai preferiti|Aggiunto alla playlist|Rimosso dalla playlist|Playlist svuotata|Download non riuscito|Riproduzione fermata|Ciclo casuale attivo|Ciclo casuale disattivato|Epici|Belli|Videogiochi|Film e serie|Classica|Elettronica|Tristi|Meme|Stagionali|Novità|Migliori|Elenco brani non trovato. Controlla SOURCE_CATALOGUE.",
-    ru = "Поиск песни или артиста|Все песни|Избранное|Плейлист|Случайная|Случайный повтор|Категории|Готово|Играет|Пауза|Загрузка|Ошибка|Ничего не играет|Выберите песню из списка|Песни|Играть всё|Очистить|Пока пусто. Нажмите звезду у песни.|Плейлист пуст. Нажмите + у песни.|Ничего не найдено. Попробуйте другое слово.|Добавлено в избранное|Убрано из избранного|Добавлено в плейлист|Убрано из плейлиста|Плейлист очищен|Ошибка загрузки|Воспроизведение остановлено|Случайный повтор включён|Случайный повтор выключен|Эпичные|Красивые|Видеоигры|Кино и сериалы|Классика|Электроника|Грустные|Мемы|Сезонные|Новинки|Лучшие|Список песен не найден. Проверьте SOURCE_CATALOGUE.",
-    ja = "曲名やアーティストを検索|すべての曲|お気に入り|プレイリスト|ランダム|ランダムループ|カテゴリー|準備完了|再生中|一時停止|読み込み中|エラー|再生中の曲はありません|リストから曲を選んでください|曲|すべて再生|クリア|お気に入りはまだありません。曲の星を押してください。|プレイリストは空です。曲の＋を押してください。|見つかりません。別の言葉を試してください。|お気に入りに追加しました|お気に入りから削除しました|プレイリストに追加しました|プレイリストから削除しました|プレイリストを空にしました|ダウンロードに失敗しました|再生を停止しました|ランダムループON|ランダムループOFF|壮大|美しい|ゲーム|映画・ドラマ|クラシック|エレクトロ|切ない|ミーム|季節|新着|ベスト|曲リストがありません。SOURCE_CATALOGUEを確認してください。",
-    ko = "곡 또는 아티스트 검색|모든 곡|즐겨찾기|재생목록|랜덤|랜덤 반복|카테고리|준비됨|재생 중|일시정지|불러오는 중|오류|재생 중인 곡 없음|목록에서 곡을 선택하세요|곡|전체 재생|비우기|즐겨찾기가 없습니다. 곡의 별을 누르세요.|재생목록이 비었습니다. 곡의 +를 누르세요.|검색 결과가 없습니다. 다른 단어를 입력하세요.|즐겨찾기에 추가됨|즐겨찾기에서 삭제됨|재생목록에 추가됨|재생목록에서 삭제됨|재생목록을 비웠습니다|다운로드 실패|재생 중지됨|랜덤 반복 켜짐|랜덤 반복 꺼짐|웅장한|아름다운|게임|영화/드라마|클래식|일렉트로닉|슬픈|밈|시즌|신규|베스트|곡 목록이 없습니다. SOURCE_CATALOGUE를 확인하세요.",
-    ["zh-cn"] = "搜索歌曲或歌手|全部歌曲|收藏|播放列表|随机播放|随机循环|分类|就绪|播放中|已暂停|加载中|错误|当前没有播放|请从列表中选择歌曲|歌曲|全部播放|清空|还没有收藏。请点击歌曲的星标。|播放列表为空。请点击歌曲的 +。|未找到歌曲。请换个词试试。|已加入收藏|已取消收藏|已加入播放列表|已移出播放列表|播放列表已清空|下载失败|已停止播放|随机循环已开启|随机循环已关闭|史诗|优美|游戏|影视|古典|电子|伤感|梗曲|节日|最新|精选|找不到歌曲列表，请检查 SOURCE_CATALOGUE。",
-    ["zh-tw"] = "搜尋歌曲或歌手|全部歌曲|收藏|播放清單|隨機播放|隨機循環|分類|就緒|播放中|已暫停|載入中|錯誤|目前沒有播放|請從清單中選擇歌曲|歌曲|全部播放|清空|尚無收藏。請點歌曲的星號。|播放清單是空的。請點歌曲的 +。|找不到歌曲。請換個詞試試。|已加入收藏|已取消收藏|已加入播放清單|已移出播放清單|播放清單已清空|下載失敗|已停止播放|隨機循環已開啟|隨機循環已關閉|史詩|優美|遊戲|影視|古典|電子|感傷|迷因|節慶|最新|精選|找不到歌曲清單，請檢查 SOURCE_CATALOGUE。",
-    id = "Cari lagu atau artis|Semua lagu|Favorit|Daftar putar|Acak|Putar acak terus|Kategori|Siap|Memutar|Dijeda|Memuat|Galat|Tidak ada lagu diputar|Pilih lagu dari daftar|Lagu|Putar semua|Kosongkan|Belum ada favorit. Tekan bintang pada lagu.|Daftar putar kosong. Tekan + pada lagu.|Lagu tidak ditemukan. Coba kata lain.|Ditambahkan ke favorit|Dihapus dari favorit|Ditambahkan ke daftar|Dihapus dari daftar|Daftar dikosongkan|Unduhan gagal|Pemutaran dihentikan|Putar acak aktif|Putar acak nonaktif|Epik|Indah|Gim video|Film dan TV|Klasik|Elektronik|Sedih|Meme|Musiman|Baru|Terbaik|Daftar lagu tidak ditemukan. Periksa SOURCE_CATALOGUE.",
-    th = "ค้นหาเพลงหรือศิลปิน|เพลงทั้งหมด|รายการโปรด|เพลย์ลิสต์|สุ่ม|สุ่มวนซ้ำ|หมวดหมู่|พร้อม|กำลังเล่น|หยุดชั่วคราว|กำลังโหลด|ข้อผิดพลาด|ไม่มีเพลงที่กำลังเล่น|เลือกเพลงจากรายการ|เพลง|เล่นทั้งหมด|ล้าง|ยังไม่มีรายการโปรด กดดาวที่เพลง|เพลย์ลิสต์ว่าง กด + ที่เพลง|ไม่พบเพลง ลองคำอื่น|เพิ่มในรายการโปรดแล้ว|ลบจากรายการโปรดแล้ว|เพิ่มในเพลย์ลิสต์แล้ว|ลบจากเพลย์ลิสต์แล้ว|ล้างเพลย์ลิสต์แล้ว|ดาวน์โหลดไม่สำเร็จ|หยุดเล่นแล้ว|เปิดสุ่มวนซ้ำ|ปิดสุ่มวนซ้ำ|ยิ่งใหญ่|ไพเราะ|วิดีโอเกม|หนังและซีรีส์|คลาสสิก|อิเล็กทรอนิกส์|เศร้า|มีม|เทศกาล|ใหม่|ยอดเยี่ยม|ไม่พบรายการเพลง ตรวจสอบ SOURCE_CATALOGUE",
-    vi = "Tìm bài hát hoặc nghệ sĩ|Tất cả bài hát|Yêu thích|Danh sách phát|Ngẫu nhiên|Lặp ngẫu nhiên|Thể loại|Sẵn sàng|Đang phát|Tạm dừng|Đang tải|Lỗi|Chưa phát bài nào|Chọn một bài trong danh sách|Bài hát|Phát tất cả|Xóa hết|Chưa có bài yêu thích. Nhấn ngôi sao.|Danh sách trống. Nhấn + ở một bài.|Không tìm thấy. Thử từ khác.|Đã thêm vào yêu thích|Đã bỏ yêu thích|Đã thêm vào danh sách|Đã xóa khỏi danh sách|Đã xóa danh sách|Tải xuống thất bại|Đã dừng phát|Bật lặp ngẫu nhiên|Tắt lặp ngẫu nhiên|Hùng tráng|Hay|Trò chơi|Phim ảnh|Cổ điển|Điện tử|Buồn|Meme|Theo mùa|Mới|Hay nhất|Không tìm thấy danh sách nhạc. Kiểm tra SOURCE_CATALOGUE.",
-    tr = "Şarkı veya sanatçı ara|Tüm şarkılar|Favoriler|Çalma listesi|Karışık|Rastgele döngü|Kategoriler|Hazır|Çalıyor|Duraklatıldı|Yükleniyor|Hata|Çalan şarkı yok|Listeden bir şarkı seç|Şarkılar|Tümünü çal|Temizle|Henüz favori yok. Bir şarkıdaki yıldıza bas.|Çalma listen boş. Bir şarkıda + tuşuna bas.|Şarkı bulunamadı. Başka bir kelime dene.|Favorilere eklendi|Favorilerden çıkarıldı|Listeye eklendi|Listeden çıkarıldı|Liste temizlendi|İndirme başarısız|Çalma durduruldu|Rastgele döngü açık|Rastgele döngü kapalı|Epik|Güzel|Video oyunları|Film ve dizi|Klasik|Elektronik|Hüzünlü|Mizah|Mevsimlik|Yeni|En iyiler|Şarkı listesi bulunamadı. SOURCE_CATALOGUE değerini kontrol et.",
-    pl = "Szukaj utworu lub artysty|Wszystkie utwory|Ulubione|Playlista|Losowo|Pętla losowa|Kategorie|Gotowe|Odtwarzanie|Pauza|Wczytywanie|Błąd|Nic nie gra|Wybierz utwór z listy|Utwory|Odtwórz całość|Wyczyść|Brak ulubionych. Naciśnij gwiazdkę przy utworze.|Playlista jest pusta. Naciśnij + przy utworze.|Nic nie znaleziono. Spróbuj innego słowa.|Dodano do ulubionych|Usunięto z ulubionych|Dodano do playlisty|Usunięto z playlisty|Playlista wyczyszczona|Pobieranie nieudane|Odtwarzanie zatrzymane|Pętla losowa włączona|Pętla losowa wyłączona|Epickie|Piękne|Gry wideo|Filmy i seriale|Klasyka|Elektroniczne|Smutne|Memy|Sezonowe|Nowości|Najlepsze|Nie znaleziono listy utworów. Sprawdź SOURCE_CATALOGUE.",
-    ar = "ابحث عن أغنية أو فنان|كل الأغاني|المفضلة|قائمة التشغيل|عشوائي|تكرار عشوائي|الفئات|جاهز|قيد التشغيل|متوقف مؤقتًا|جارٍ التحميل|خطأ|لا توجد أغنية قيد التشغيل|اختر أغنية من القائمة|الأغاني|تشغيل الكل|مسح|لا توجد مفضلات بعد. اضغط على نجمة أغنية.|قائمتك فارغة. اضغط + على أغنية.|لم يتم العثور على شيء. جرّب كلمة أخرى.|أضيفت إلى المفضلة|أزيلت من المفضلة|أضيفت إلى القائمة|أزيلت من القائمة|تم مسح القائمة|فشل التنزيل|تم إيقاف التشغيل|التكرار العشوائي مفعّل|التكرار العشوائي متوقف|ملحمية|جميلة|ألعاب الفيديو|أفلام ومسلسلات|كلاسيكية|إلكترونية|حزينة|ميمز|موسمية|جديد|الأفضل|قائمة الأغاني غير موجودة. تحقق من SOURCE_CATALOGUE.",
+    en = "Search a song or artist|All songs|Favorites|Playlist|Shuffle|Random loop|Categories|Ready|Playing|Paused|Loading|Error|No song playing|Pick a song from the list|Songs|Play all|Clear|No favorites yet. Press the star on a song.|Your playlist is empty. Press + on a song.|No song found. Try another word.|Added to favorites|Removed from favorites|Added to playlist|Removed from playlist|Playlist cleared|Download failed|Playback stopped|Random loop on|Random loop off|Epic|Beautiful|Video games|Movies and TV|Classical|Electronic|Sad|Memes|Seasonal|New|Best|Song list missing: paste your first script at the top.",
+    fr = "Chercher un titre ou un artiste|Toutes les musiques|Favoris|Playlist|Aléatoire|Boucle aléatoire|Catégories|Prêt|En lecture|En pause|Chargement|Erreur|Aucune musique en cours|Choisis une musique dans la liste|Musiques|Tout lire|Vider|Aucun favori. Appuie sur l’étoile d’une musique.|Ta playlist est vide. Appuie sur + sur une musique.|Aucune musique trouvée. Essaie un autre mot.|Ajoutée aux favoris|Retirée des favoris|Ajoutée à la playlist|Retirée de la playlist|Playlist vidée|Téléchargement impossible|Lecture arrêtée|Boucle aléatoire activée|Boucle aléatoire désactivée|Épique|Beau|Jeux vidéo|Films et séries|Classique|Électro|Triste|Mèmes|Saisonnier|Nouveautés|Les meilleures|Liste absente : colle ton premier script tout en haut.",
+    es = "Buscar canción o artista|Todas las canciones|Favoritos|Lista|Aleatorio|Bucle aleatorio|Categorías|Listo|Reproduciendo|En pausa|Cargando|Error|Nada en reproducción|Elige una canción de la lista|Canciones|Reproducir todo|Vaciar|Sin favoritos. Pulsa la estrella de una canción.|Tu lista está vacía. Pulsa + en una canción.|No se encontró nada. Prueba otra palabra.|Añadida a favoritos|Quitada de favoritos|Añadida a la lista|Quitada de la lista|Lista vaciada|Error de descarga|Reproducción detenida|Bucle aleatorio activado|Bucle aleatorio desactivado|Épica|Bonita|Videojuegos|Cine y series|Clásica|Electrónica|Triste|Memes|De temporada|Novedades|Las mejores|Falta la lista: pega tu primer script arriba del todo.",
+    pt = "Buscar música ou artista|Todas as músicas|Favoritos|Playlist|Aleatório|Repetição aleatória|Categorias|Pronto|Tocando|Pausado|Carregando|Erro|Nenhuma música tocando|Escolha uma música na lista|Músicas|Tocar tudo|Limpar|Sem favoritos. Toque na estrela de uma música.|Sua playlist está vazia. Toque em + em uma música.|Nada encontrado. Tente outra palavra.|Adicionada aos favoritos|Removida dos favoritos|Adicionada à playlist|Removida da playlist|Playlist limpa|Falha no download|Reprodução parada|Repetição aleatória ativada|Repetição aleatória desativada|Épica|Bonita|Videogames|Filmes e séries|Clássica|Eletrônica|Triste|Memes|Sazonal|Novidades|Melhores|Lista ausente: cole seu primeiro script no topo.",
+    de = "Titel oder Künstler suchen|Alle Titel|Favoriten|Playlist|Zufall|Zufallsschleife|Kategorien|Bereit|Spielt|Pausiert|Lädt|Fehler|Kein Titel läuft|Wähle einen Titel aus der Liste|Titel|Alle spielen|Leeren|Noch keine Favoriten. Drücke den Stern bei einem Titel.|Deine Playlist ist leer. Drücke + bei einem Titel.|Nichts gefunden. Versuche ein anderes Wort.|Zu Favoriten hinzugefügt|Aus Favoriten entfernt|Zur Playlist hinzugefügt|Aus Playlist entfernt|Playlist geleert|Download fehlgeschlagen|Wiedergabe gestoppt|Zufallsschleife an|Zufallsschleife aus|Episch|Schön|Videospiele|Filme und Serien|Klassik|Elektro|Traurig|Memes|Saisonal|Neu|Beste|Liste fehlt: Füge dein erstes Skript ganz oben ein.",
+    it = "Cerca brano o artista|Tutti i brani|Preferiti|Playlist|Casuale|Ciclo casuale|Categorie|Pronto|In riproduzione|In pausa|Caricamento|Errore|Nessun brano in corso|Scegli un brano dalla lista|Brani|Riproduci tutto|Svuota|Nessun preferito. Premi la stella di un brano.|La playlist è vuota. Premi + su un brano.|Nessun risultato. Prova un’altra parola.|Aggiunto ai preferiti|Rimosso dai preferiti|Aggiunto alla playlist|Rimosso dalla playlist|Playlist svuotata|Download non riuscito|Riproduzione fermata|Ciclo casuale attivo|Ciclo casuale disattivato|Epici|Belli|Videogiochi|Film e serie|Classica|Elettronica|Tristi|Meme|Stagionali|Novità|Migliori|Elenco mancante: incolla il primo script in cima.",
+    ru = "Поиск песни или артиста|Все песни|Избранное|Плейлист|Случайная|Случайный повтор|Категории|Готово|Играет|Пауза|Загрузка|Ошибка|Ничего не играет|Выберите песню из списка|Песни|Играть всё|Очистить|Пока пусто. Нажмите звезду у песни.|Плейлист пуст. Нажмите + у песни.|Ничего не найдено. Попробуйте другое слово.|Добавлено в избранное|Убрано из избранного|Добавлено в плейлист|Убрано из плейлиста|Плейлист очищен|Ошибка загрузки|Воспроизведение остановлено|Случайный повтор включён|Случайный повтор выключен|Эпичные|Красивые|Видеоигры|Кино и сериалы|Классика|Электроника|Грустные|Мемы|Сезонные|Новинки|Лучшие|Нет списка: вставьте первый скрипт в самом верху.",
+    ja = "曲名やアーティストを検索|すべての曲|お気に入り|プレイリスト|ランダム|ランダムループ|カテゴリー|準備完了|再生中|一時停止|読み込み中|エラー|再生中の曲はありません|リストから曲を選んでください|曲|すべて再生|クリア|お気に入りはまだありません。曲の星を押してください。|プレイリストは空です。曲の＋を押してください。|見つかりません。別の言葉を試してください。|お気に入りに追加しました|お気に入りから削除しました|プレイリストに追加しました|プレイリストから削除しました|プレイリストを空にしました|ダウンロードに失敗しました|再生を停止しました|ランダムループON|ランダムループOFF|壮大|美しい|ゲーム|映画・ドラマ|クラシック|エレクトロ|切ない|ミーム|季節|新着|ベスト|曲リストがありません。最初のスクリプトを一番上に貼り付けてください。",
+    ko = "곡 또는 아티스트 검색|모든 곡|즐겨찾기|재생목록|랜덤|랜덤 반복|카테고리|준비됨|재생 중|일시정지|불러오는 중|오류|재생 중인 곡 없음|목록에서 곡을 선택하세요|곡|전체 재생|비우기|즐겨찾기가 없습니다. 곡의 별을 누르세요.|재생목록이 비었습니다. 곡의 +를 누르세요.|검색 결과가 없습니다. 다른 단어를 입력하세요.|즐겨찾기에 추가됨|즐겨찾기에서 삭제됨|재생목록에 추가됨|재생목록에서 삭제됨|재생목록을 비웠습니다|다운로드 실패|재생 중지됨|랜덤 반복 켜짐|랜덤 반복 꺼짐|웅장한|아름다운|게임|영화/드라마|클래식|일렉트로닉|슬픈|밈|시즌|신규|베스트|곡 목록이 없습니다. 첫 번째 스크립트를 맨 위에 붙여넣으세요.",
+    ["zh-cn"] = "搜索歌曲或歌手|全部歌曲|收藏|播放列表|随机播放|随机循环|分类|就绪|播放中|已暂停|加载中|错误|当前没有播放|请从列表中选择歌曲|歌曲|全部播放|清空|还没有收藏。请点击歌曲的星标。|播放列表为空。请点击歌曲的 +。|未找到歌曲。请换个词试试。|已加入收藏|已取消收藏|已加入播放列表|已移出播放列表|播放列表已清空|下载失败|已停止播放|随机循环已开启|随机循环已关闭|史诗|优美|游戏|影视|古典|电子|伤感|梗曲|节日|最新|精选|缺少歌曲列表：请把第一个脚本粘贴到最上方。",
+    ["zh-tw"] = "搜尋歌曲或歌手|全部歌曲|收藏|播放清單|隨機播放|隨機循環|分類|就緒|播放中|已暫停|載入中|錯誤|目前沒有播放|請從清單中選擇歌曲|歌曲|全部播放|清空|尚無收藏。請點歌曲的星號。|播放清單是空的。請點歌曲的 +。|找不到歌曲。請換個詞試試。|已加入收藏|已取消收藏|已加入播放清單|已移出播放清單|播放清單已清空|下載失敗|已停止播放|隨機循環已開啟|隨機循環已關閉|史詩|優美|遊戲|影視|古典|電子|感傷|迷因|節慶|最新|精選|缺少歌曲清單：請將第一個腳本貼到最上方。",
+    id = "Cari lagu atau artis|Semua lagu|Favorit|Daftar putar|Acak|Putar acak terus|Kategori|Siap|Memutar|Dijeda|Memuat|Galat|Tidak ada lagu diputar|Pilih lagu dari daftar|Lagu|Putar semua|Kosongkan|Belum ada favorit. Tekan bintang pada lagu.|Daftar putar kosong. Tekan + pada lagu.|Lagu tidak ditemukan. Coba kata lain.|Ditambahkan ke favorit|Dihapus dari favorit|Ditambahkan ke daftar|Dihapus dari daftar|Daftar dikosongkan|Unduhan gagal|Pemutaran dihentikan|Putar acak aktif|Putar acak nonaktif|Epik|Indah|Gim video|Film dan TV|Klasik|Elektronik|Sedih|Meme|Musiman|Baru|Terbaik|Daftar lagu kosong: tempel skrip pertamamu di paling atas.",
+    th = "ค้นหาเพลงหรือศิลปิน|เพลงทั้งหมด|รายการโปรด|เพลย์ลิสต์|สุ่ม|สุ่มวนซ้ำ|หมวดหมู่|พร้อม|กำลังเล่น|หยุดชั่วคราว|กำลังโหลด|ข้อผิดพลาด|ไม่มีเพลงที่กำลังเล่น|เลือกเพลงจากรายการ|เพลง|เล่นทั้งหมด|ล้าง|ยังไม่มีรายการโปรด กดดาวที่เพลง|เพลย์ลิสต์ว่าง กด + ที่เพลง|ไม่พบเพลง ลองคำอื่น|เพิ่มในรายการโปรดแล้ว|ลบจากรายการโปรดแล้ว|เพิ่มในเพลย์ลิสต์แล้ว|ลบจากเพลย์ลิสต์แล้ว|ล้างเพลย์ลิสต์แล้ว|ดาวน์โหลดไม่สำเร็จ|หยุดเล่นแล้ว|เปิดสุ่มวนซ้ำ|ปิดสุ่มวนซ้ำ|ยิ่งใหญ่|ไพเราะ|วิดีโอเกม|หนังและซีรีส์|คลาสสิก|อิเล็กทรอนิกส์|เศร้า|มีม|เทศกาล|ใหม่|ยอดเยี่ยม|ไม่มีรายการเพลง: วางสคริปต์แรกของคุณไว้บนสุด",
+    vi = "Tìm bài hát hoặc nghệ sĩ|Tất cả bài hát|Yêu thích|Danh sách phát|Ngẫu nhiên|Lặp ngẫu nhiên|Thể loại|Sẵn sàng|Đang phát|Tạm dừng|Đang tải|Lỗi|Chưa phát bài nào|Chọn một bài trong danh sách|Bài hát|Phát tất cả|Xóa hết|Chưa có bài yêu thích. Nhấn ngôi sao.|Danh sách trống. Nhấn + ở một bài.|Không tìm thấy. Thử từ khác.|Đã thêm vào yêu thích|Đã bỏ yêu thích|Đã thêm vào danh sách|Đã xóa khỏi danh sách|Đã xóa danh sách|Tải xuống thất bại|Đã dừng phát|Bật lặp ngẫu nhiên|Tắt lặp ngẫu nhiên|Hùng tráng|Hay|Trò chơi|Phim ảnh|Cổ điển|Điện tử|Buồn|Meme|Theo mùa|Mới|Hay nhất|Thiếu danh sách: dán script đầu tiên lên đầu.",
+    tr = "Şarkı veya sanatçı ara|Tüm şarkılar|Favoriler|Çalma listesi|Karışık|Rastgele döngü|Kategoriler|Hazır|Çalıyor|Duraklatıldı|Yükleniyor|Hata|Çalan şarkı yok|Listeden bir şarkı seç|Şarkılar|Tümünü çal|Temizle|Henüz favori yok. Bir şarkıdaki yıldıza bas.|Çalma listen boş. Bir şarkıda + tuşuna bas.|Şarkı bulunamadı. Başka bir kelime dene.|Favorilere eklendi|Favorilerden çıkarıldı|Listeye eklendi|Listeden çıkarıldı|Liste temizlendi|İndirme başarısız|Çalma durduruldu|Rastgele döngü açık|Rastgele döngü kapalı|Epik|Güzel|Video oyunları|Film ve dizi|Klasik|Elektronik|Hüzünlü|Mizah|Mevsimlik|Yeni|En iyiler|Liste yok: ilk betiğini en üste yapıştır.",
+    pl = "Szukaj utworu lub artysty|Wszystkie utwory|Ulubione|Playlista|Losowo|Pętla losowa|Kategorie|Gotowe|Odtwarzanie|Pauza|Wczytywanie|Błąd|Nic nie gra|Wybierz utwór z listy|Utwory|Odtwórz całość|Wyczyść|Brak ulubionych. Naciśnij gwiazdkę przy utworze.|Playlista jest pusta. Naciśnij + przy utworze.|Nic nie znaleziono. Spróbuj innego słowa.|Dodano do ulubionych|Usunięto z ulubionych|Dodano do playlisty|Usunięto z playlisty|Playlista wyczyszczona|Pobieranie nieudane|Odtwarzanie zatrzymane|Pętla losowa włączona|Pętla losowa wyłączona|Epickie|Piękne|Gry wideo|Filmy i seriale|Klasyka|Elektroniczne|Smutne|Memy|Sezonowe|Nowości|Najlepsze|Brak listy: wklej pierwszy skrypt na samej górze.",
+    ar = "ابحث عن أغنية أو فنان|كل الأغاني|المفضلة|قائمة التشغيل|عشوائي|تكرار عشوائي|الفئات|جاهز|قيد التشغيل|متوقف مؤقتًا|جارٍ التحميل|خطأ|لا توجد أغنية قيد التشغيل|اختر أغنية من القائمة|الأغاني|تشغيل الكل|مسح|لا توجد مفضلات بعد. اضغط على نجمة أغنية.|قائمتك فارغة. اضغط + على أغنية.|لم يتم العثور على شيء. جرّب كلمة أخرى.|أضيفت إلى المفضلة|أزيلت من المفضلة|أضيفت إلى القائمة|أزيلت من القائمة|تم مسح القائمة|فشل التنزيل|تم إيقاف التشغيل|التكرار العشوائي مفعّل|التكرار العشوائي متوقف|ملحمية|جميلة|ألعاب الفيديو|أفلام ومسلسلات|كلاسيكية|إلكترونية|حزينة|ميمز|موسمية|جديد|الأفضل|قائمة الأغاني مفقودة: الصق السكربت الأول في الأعلى.",
 }
 
 local TXT = {}
@@ -90,6 +97,40 @@ do
         tr = "Dinle|Öğren|Bas|Sırada|Güzel!|Hatalar|Atla|Yeniden başla|Şarkı bitti",
         pl = "Słuchaj|Nauka|Naciśnij|Następnie|Dobrze!|Błędy|Pomiń|Od nowa|Utwór ukończony",
         ar = "استماع|تعلّم|اضغط|التالي|أحسنت!|الأخطاء|تخطي|إعادة|انتهت الأغنية",
+    }
+    local locale = "en"
+    pcall(function() locale = string.lower(Players.LocalPlayer.LocaleId) end)
+    local code = string.sub(locale, 1, 2)
+    if code == "zh" then
+        code = (locale:find("tw") or locale:find("hk") or locale:find("hant")) and "zh-tw" or "zh-cn"
+    end
+    local i = 0
+    for mot in string.gmatch(t[code] or t.en, "[^|]+") do
+        i = i + 1
+        TXT[cles[i]] = mot
+    end
+end
+
+do
+    local cles = { "settings", "muteAll", "muteOthers", "showStats" }
+    local t = {
+        en = "Settings|Mute all sounds (for me)|Mute other pianos|Show FPS and ping",
+        fr = "Paramètres|Couper tous les sons (pour moi)|Couper les autres pianos|Afficher FPS et ping",
+        es = "Ajustes|Silenciar todo (para mí)|Silenciar otros pianos|Mostrar FPS y ping",
+        pt = "Ajustes|Silenciar tudo (para mim)|Silenciar outros pianos|Mostrar FPS e ping",
+        de = "Einstellungen|Alle Töne stumm (für mich)|Andere Klaviere stumm|FPS und Ping anzeigen",
+        it = "Impostazioni|Disattiva tutti i suoni (per me)|Silenzia gli altri piani|Mostra FPS e ping",
+        ru = "Настройки|Выключить все звуки (у меня)|Заглушить чужие пианино|Показывать FPS и пинг",
+        ja = "設定|すべての音を消す（自分のみ）|他のピアノを消す|FPSとPingを表示",
+        ko = "설정|모든 소리 끄기 (나만)|다른 피아노 끄기|FPS와 핑 표시",
+        ["zh-cn"] = "设置|关闭所有声音（仅自己）|屏蔽其他钢琴|显示 FPS 和延迟",
+        ["zh-tw"] = "設定|關閉所有聲音（僅自己）|靜音其他鋼琴|顯示 FPS 和延遲",
+        id = "Pengaturan|Matikan semua suara (untukku)|Bisukan piano lain|Tampilkan FPS dan ping",
+        th = "ตั้งค่า|ปิดเสียงทั้งหมด (เฉพาะฉัน)|ปิดเสียงเปียโนคนอื่น|แสดง FPS และปิง",
+        vi = "Cài đặt|Tắt mọi âm thanh (phía tôi)|Tắt đàn của người khác|Hiện FPS và ping",
+        tr = "Ayarlar|Tüm sesleri kapat (bende)|Diğer piyanoları kapat|FPS ve ping göster",
+        pl = "Ustawienia|Wycisz wszystko (u mnie)|Wycisz inne pianina|Pokaż FPS i ping",
+        ar = "الإعدادات|كتم كل الأصوات (لي فقط)|كتم البيانو الآخر|إظهار FPS والبينغ",
     }
     local locale = "en"
     pcall(function() locale = string.lower(Players.LocalPlayer.LocaleId) end)
@@ -178,13 +219,14 @@ end
 
 local function icone(parent, x, y, taille)
     local carre = cadre(parent, x, y, taille, taille, C.laiton)
-    coin(carre)
-    if ICON_ID ~= "" then
+    coin(carre, 8)
+    local id = tostring(ICON_ID):match("%d+")
+    if id then
         carre.BackgroundTransparency = 1
-        local id = tostring(ICON_ID):gsub("rbxassetid://", "")
         coin(creer("ImageLabel", carre, {
-            Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Image = "rbxassetid://" .. id,
-        }))
+            Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Crop,
+            Image = "rbxthumb://type=Asset&id=" .. id .. "&w=420&h=420",
+        }), 8)
     else
         texte(carre, 0, 0, taille, taille, "Z", taille * 0.6, C.ebene, F_TITRE,
             { TextXAlignment = Enum.TextXAlignment.Center })
@@ -195,6 +237,10 @@ end
 ---------------------------------------------------------------- Fichiers
 local function telecharger(url)
     local ok, res = pcall(function() return game:HttpGet(url, true) end)
+    if ok and type(res) == "string" then
+        return res
+    end
+    ok, res = pcall(function() return game:HttpGet(url) end)
     if ok and type(res) == "string" then
         return res
     end
@@ -233,20 +279,7 @@ local ORDRE_CAT = {
 }
 
 local function chargerCatalogue()
-    local src
-    if string.sub(SOURCE_CATALOGUE, 1, 4) == "http" then
-        src = telecharger(SOURCE_CATALOGUE)
-    else
-        src = lire(SOURCE_CATALOGUE)
-    end
-    if not src or type(loadstring) ~= "function" then
-        return nil
-    end
-    local fonction = loadstring(src)
-    if not fonction then
-        return nil
-    end
-    local ok, ancien = pcall(fonction)
+    local ok, ancien = pcall(ANCIEN_SCRIPT)
     if ok and type(ancien) == "table" then
         return ancien.Katalog
     end
@@ -573,8 +606,8 @@ function ZNRXHB:_rafraichirExercice()
     end
     self.consigne.Text = TXT.press
     local nb = #g.notes
-    local largeur = math.min(92, math.floor((680 - (nb - 1) * 8) / nb))
-    local x = (680 - (nb * largeur + (nb - 1) * 8)) / 2
+    local largeur = math.min(92, math.floor((470 - (nb - 1) * 8) / nb))
+    local x = (470 - (nb * largeur + (nb - 1) * 8)) / 2
     for _, n in ipairs(g.notes) do
         local case = cadre(self.cases, x, 0, largeur, 74, n.quand and C.vert or C.survol)
         coin(case, 8)
@@ -982,23 +1015,23 @@ function ZNRXHB:_marquer(ligne)
 end
 
 function ZNRXHB:_ligne(s, i)
-    local l = bouton(self.zone, 0, (i - 1) * H_LIGNE, 696, H_LIGNE - 2, "", 1, nil, function()
+    local l = bouton(self.zone, 0, (i - 1) * H_LIGNE, 486, H_LIGNE - 2, "", 1, nil, function()
         self:Abspielen(s)
     end)
     local repere = cadre(l, 0, 10, 3, H_LIGNE - 22, C.laiton)
-    local titre = texte(l, 14, 6, 500, 17, s.nom, 14, C.ivoire, F_FORT)
+    local titre = texte(l, 14, 6, 310, 17, s.nom, 14, C.ivoire, F_FORT)
     local infos = {}
     for k = 1, math.min(2, #s.cats) do
         infos[k] = NOMS_CAT[s.cats[k]] or s.cats[k]
     end
-    texte(l, 14, 24, 500, 14, table.concat(infos, ", "), 11, C.gris)
-    texte(l, 520, 0, 80, H_LIGNE - 2, s.tempo .. " BPM", 11, C.gris, F_TEXTE, { TextXAlignment = Enum.TextXAlignment.Right })
-    local fav = bouton(l, 616, 7, 30, 30, self.favoris[s.id] and "★" or "☆", 18, nil, function()
+    texte(l, 14, 24, 310, 14, table.concat(infos, ", "), 11, C.gris)
+    texte(l, 330, 0, 70, H_LIGNE - 2, s.tempo .. " BPM", 11, C.gris, F_TEXTE, { TextXAlignment = Enum.TextXAlignment.Right })
+    local fav = bouton(l, 412, 7, 30, 30, self.favoris[s.id] and "★" or "☆", 18, nil, function()
         self:FavoritUmschalten(s)
     end)
     fav.TextColor3 = self.favoris[s.id] and C.laiton or C.gris
     local dedans = table.find(self.playlist, s.id) ~= nil
-    local plus = bouton(l, 656, 7, 30, 30, dedans and "✓" or "+", 18, nil, function()
+    local plus = bouton(l, 448, 7, 30, 30, dedans and "✓" or "+", 18, nil, function()
         self:ListeUmschalten(s)
     end)
     plus.TextColor3 = dedans and C.laiton or C.gris
@@ -1038,6 +1071,7 @@ function ZNRXHB:ListeZeichnen(garderPosition)
     self.titreVue.Text = titre
     self.compteur.Text = TXT.songs .. " : " .. n
     self.outils.Visible = self.vue == "playlist" and #self.playlist > 0
+    self.compteur.Visible = not self.outils.Visible
     self.zone.CanvasSize = UDim2.new(0, 0, 0, n * H_LIGNE)
 
     if n == 0 then
@@ -1049,7 +1083,7 @@ function ZNRXHB:ListeZeichnen(garderPosition)
         elseif self.vue == "playlist" and self.filtre == "" then
             msg = TXT.emptyList
         end
-        texte(self.zone, 40, 40, 616, 60, msg, 13, C.gris, F_TEXTE,
+        texte(self.zone, 30, 40, 426, 60, msg, 13, C.gris, F_TEXTE,
             { TextXAlignment = Enum.TextXAlignment.Center, TextWrapped = true })
     end
 
@@ -1158,6 +1192,116 @@ function ZNRXHB:Hinweis(message, couleur)
     end)
 end
 
+---------------------------------------------------------------- Sons (uniquement chez toi)
+local DISTANCE_MON_PIANO = 14 -- en studs : au-delà, c'est le piano de quelqu'un d'autre
+
+function ZNRXHB:_estUnAutre(son)
+    local porteur = son.Parent
+    if not porteur then
+        return false
+    end
+    for _, joueur in ipairs(Players:GetPlayers()) do
+        if joueur ~= Players.LocalPlayer and joueur.Character and son:IsDescendantOf(joueur.Character) then
+            return true
+        end
+    end
+    local position
+    if porteur:IsA("BasePart") then
+        position = porteur.Position
+    elseif porteur:IsA("Attachment") then
+        position = porteur.WorldPosition
+    end
+    local perso = Players.LocalPlayer.Character
+    local racine = perso and perso:FindFirstChild("HumanoidRootPart")
+    return position ~= nil and racine ~= nil and (position - racine.Position).Magnitude > DISTANCE_MON_PIANO
+end
+
+function ZNRXHB:_reglerSon(son)
+    local couper = self.options.muteAll or (self.options.muteOthers and self:_estUnAutre(son))
+    local ancien = self.groupesSon[son]
+    if couper then
+        if not ancien then
+            self.groupesSon[son] = { groupe = son.SoundGroup }
+        end
+        son.SoundGroup = self.silence
+    elseif ancien then
+        son.SoundGroup = ancien.groupe
+        self.groupesSon[son] = nil
+    end
+end
+
+function ZNRXHB:_suivreSon(son)
+    if not son:IsA("Sound") then
+        return
+    end
+    if not self.sonsSuivis[son] then
+        self.sonsSuivis[son] = son.Played:Connect(function()
+            self:_reglerSon(son)
+        end)
+    end
+    self:_reglerSon(son)
+end
+
+function ZNRXHB:_appliquerSons()
+    local actif = self.options.muteAll or self.options.muteOthers
+    if actif and not self.silence then
+        self.silence = creer("SoundGroup", game:GetService("SoundService"), { Name = "ZNRXHB_Silence", Volume = 0 })
+        for _, objet in ipairs(game:GetDescendants()) do
+            pcall(self._suivreSon, self, objet)
+        end
+        self.ajoutSons = game.DescendantAdded:Connect(function(objet)
+            pcall(self._suivreSon, self, objet)
+        end)
+    elseif actif then
+        for son in pairs(self.sonsSuivis) do
+            pcall(self._reglerSon, self, son)
+        end
+    elseif self.silence then
+        self.ajoutSons:Disconnect()
+        for son, connexion in pairs(self.sonsSuivis) do
+            connexion:Disconnect()
+            pcall(self._reglerSon, self, son)
+        end
+        self.sonsSuivis = {}
+        self.silence:Destroy()
+        self.silence = nil
+    end
+end
+
+function ZNRXHB:_panneauParametres()
+    local p = cadre(self.fenetre, 456, 52, 320, 132, C.panneau, { Visible = false, Active = true, ZIndex = 8 })
+    coin(p, 8)
+    creer("UIStroke", p, { Color = C.trait })
+    self.parametres = p
+    local function option(i, cle, nom)
+        local y = 8 + (i - 1) * 40
+        local b = bouton(p, 8, y, 304, 36, "", 1, nil, nil)
+        texte(b, 8, 0, 240, 36, nom, 12, C.ivoire, F_FORT, { TextWrapped = true })
+        local case = cadre(b, 268, 8, 20, 20, C.fond)
+        coin(case, 4)
+        creer("UIStroke", case, { Color = C.laiton })
+        local marque = texte(case, 0, 0, 20, 20, "", 14, C.ebene, F_TITRE,
+            { TextXAlignment = Enum.TextXAlignment.Center })
+        local function peindre()
+            case.BackgroundColor3 = self.options[cle] and C.laiton or C.fond
+            marque.Text = self.options[cle] and "✓" or ""
+        end
+        peindre()
+        self:_brancher(b.MouseButton1Click, function()
+            self.options[cle] = not self.options[cle]
+            peindre()
+            if cle == "showStats" then
+                self.fps.Visible, self.ping.Visible = self.options[cle], self.options[cle]
+            else
+                self:_appliquerSons()
+            end
+        end)
+    end
+    option(1, "muteAll", TXT.muteAll)
+    option(2, "muteOthers", TXT.muteOthers)
+    option(3, "showStats", TXT.showStats)
+end
+
 ---------------------------------------------------------------- Interface
 function ZNRXHB:_brancher(signal, fonction)
     self.connexions[#self.connexions + 1] = signal:Connect(fonction)
@@ -1207,7 +1351,7 @@ function ZNRXHB:_construire()
         Name = "ZNRXHB_UI", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 9999,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     })
-    local fen = cadre(self.ecran, 0, 0, 900, 560, C.fond, {
+    local fen = cadre(self.ecran, 0, 0, 960, 560, C.fond, {
         AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 0), ClipsDescendants = true,
     })
     coin(fen, 10)
@@ -1218,7 +1362,7 @@ function ZNRXHB:_construire()
     local camera = workspace.CurrentCamera
     local function ajuster()
         local v = camera.ViewportSize
-        echelle.Scale = math.clamp(math.min(v.X / 940, v.Y / 600), 0.4, 1)
+        echelle.Scale = math.clamp(math.min(v.X / 1000, v.Y / 600), 0.4, 1)
     end
     if camera then
         ajuster()
@@ -1226,7 +1370,7 @@ function ZNRXHB:_construire()
     end
 
     -- Barre du haut
-    local haut = cadre(fen, 0, 0, 900, 48)
+    local haut = cadre(fen, 0, 0, 960, 48)
     haut.Active = true
     icone(haut, 14, 10, 28)
     texte(haut, 52, 0, 90, 48, "ZNRXHB", 16, C.ivoire, F_TITRE)
@@ -1249,11 +1393,15 @@ function ZNRXHB:_construire()
     verifierClavier()
     self:_brancher(UserInput:GetPropertyChangedSignal("KeyboardEnabled"), verifierClavier)
     local droite = { TextXAlignment = Enum.TextXAlignment.Right }
-    local fps = texte(haut, 600, 0, 90, 48, "- FPS", 12, C.gris, F_FORT, droite)
-    local ping = texte(haut, 696, 0, 90, 48, "- ms", 12, C.gris, F_FORT, droite)
-    bouton(haut, 810, 9, 30, 30, "−", 18, nil, function() self:Minimieren() end)
-    bouton(haut, 852, 9, 30, 30, "×", 20, nil, function() self:Zerstoeren() end)
-    cadre(fen, 0, 48, 900, 1, C.trait)
+    local fps = texte(haut, 650, 0, 90, 48, "- FPS", 12, C.gris, F_FORT, droite)
+    local ping = texte(haut, 752, 0, 84, 48, "- ms", 12, C.gris, F_FORT, droite)
+    bouton(haut, 870, 9, 30, 30, "−", 18, nil, function() self:Minimieren() end)
+    bouton(haut, 912, 9, 30, 30, "×", 20, nil, function() self:Zerstoeren() end)
+    self.fps, self.ping = fps, ping
+    bouton(haut, 456, 10, 140, 28, TXT.settings, 12, C.survol, function()
+        self.parametres.Visible = not self.parametres.Visible
+    end)
+    cadre(fen, 0, 48, 960, 1, C.trait)
     self:_deplacable(fen, haut)
 
     local images, depuis = 0, os.clock()
@@ -1280,7 +1428,7 @@ function ZNRXHB:_construire()
     end)
 
     -- Colonne de gauche
-    local cote = cadre(fen, 0, 49, 180, 381, C.panneau)
+    local cote = cadre(fen, 0, 49, 180, 439, C.panneau)
     local menu = creer("ScrollingFrame", cote, {
         Position = UDim2.new(0, 8, 0, 8), Size = UDim2.new(1, -12, 1, -16), BackgroundTransparency = 1,
         BorderSizePixel = 0, ScrollBarThickness = 2, ScrollBarImageColor3 = C.trait,
@@ -1312,7 +1460,7 @@ function ZNRXHB:_construire()
 
     -- Recherche et liste
     local champ = creer("TextBox", fen, {
-        Position = UDim2.new(0, 192, 0, 58), Size = UDim2.new(0, 696, 0, 32), BackgroundColor3 = C.panneau,
+        Position = UDim2.new(0, 192, 0, 58), Size = UDim2.new(0, 486, 0, 32), BackgroundColor3 = C.panneau,
         BorderSizePixel = 0, Text = "", PlaceholderText = TXT.search, PlaceholderColor3 = C.gris,
         TextColor3 = C.ivoire, TextSize = 13, Font = F_TEXTE, ClearTextOnFocus = false,
     })
@@ -1328,9 +1476,9 @@ function ZNRXHB:_construire()
             end
         end)
     end)
-    self.titreVue = texte(fen, 206, 96, 250, 28, "", 15, C.ivoire, F_TITRE)
-    self.compteur = texte(fen, 738, 96, 150, 28, "", 11, C.gris, F_TEXTE, droite)
-    self.outils = cadre(fen, 462, 97, 260, 26)
+    self.titreVue = texte(fen, 206, 96, 200, 28, "", 15, C.ivoire, F_TITRE)
+    self.compteur = texte(fen, 528, 96, 150, 28, "", 11, C.gris, F_TEXTE, droite)
+    self.outils = cadre(fen, 422, 97, 256, 26)
     bouton(self.outils, 0, 0, 100, 26, TXT.playlistPlay, 11, C.survol, function() self:ListeAbspielen(false) end)
     bouton(self.outils, 106, 0, 80, 26, TXT.shuffle, 11, C.survol, function() self:ListeAbspielen(true) end)
     bouton(self.outils, 192, 0, 64, 26, TXT.clear, 11, C.survol, function()
@@ -1340,38 +1488,56 @@ function ZNRXHB:_construire()
         self:_navigation()
     end)
     self.zone = creer("ScrollingFrame", fen, {
-        Position = UDim2.new(0, 192, 0, 128), Size = UDim2.new(0, 704, 0, 300), BackgroundTransparency = 1,
+        Position = UDim2.new(0, 192, 0, 128), Size = UDim2.new(0, 494, 0, 356), BackgroundTransparency = 1,
         BorderSizePixel = 0, ScrollBarThickness = 3, ScrollBarImageColor3 = C.trait,
     })
     self:_brancher(self.zone:GetPropertyChangedSignal("CanvasPosition"), function()
-        if self.zone.CanvasPosition.Y + 300 >= #self.lignes * H_LIGNE - 150 then
+        if self.zone.CanvasPosition.Y + 356 >= #self.lignes * H_LIGNE - 150 then
             self:_charger()
         end
     end)
 
-    -- Lecteur
-    cadre(fen, 0, 430, 900, 1, C.trait)
-    self.nomLecture = texte(fen, 16, 441, 220, 18, "", 13, C.ivoire, F_FORT)
-    self.etatLecture = texte(fen, 16, 461, 220, 16, "", 11, C.gris)
-    self.boutonPause = bouton(fen, 248, 445, 32, 32, "II", 12, nil, function() self:PauseUmschalten() end)
-    self.boutonJouer = bouton(fen, 286, 443, 36, 36, "▶", 15, C.laiton, function()
-        if self.enLecture or self.charge then
-            self:Stopp()
-        elseif self.courant then
-            self:Abspielen(self.courant)
-        else
-            self:ZufallAbspielen()
+    -- Lecteur, sur le côté droit
+    local lecteur = cadre(fen, 690, 49, 270, 439, C.panneau)
+    local centre = { TextXAlignment = Enum.TextXAlignment.Center }
+    local function rond(parent, x, y, d, couleur)
+        local r = cadre(parent, x, y, d, d, couleur)
+        coin(r, d)
+        return r
+    end
+    local disque = rond(lecteur, 55, 16, 160, C.ebene)
+    for _, d in ipairs({ 140, 118, 96 }) do
+        local sillon = rond(disque, (160 - d) / 2, (160 - d) / 2, d, C.ebene)
+        sillon.BackgroundTransparency = 1
+        creer("UIStroke", sillon, { Color = C.trait, Transparency = 0.3 })
+    end
+    local etiquette = rond(disque, 48, 48, 64, C.laiton)
+    local id = tostring(ICON_ID):match("%d+")
+    if id then
+        coin(creer("ImageLabel", etiquette, {
+            Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Crop,
+            Image = "rbxthumb://type=Asset&id=" .. id .. "&w=420&h=420",
+        }), 64)
+    end
+    rond(etiquette, 27, 27, 10, C.panneau)
+    cadre(disque, 79, 6, 2, 38, C.gris) -- reflet, pour voir le disque tourner
+    self:_brancher(RunService.RenderStepped, function(dt)
+        if self.enLecture and not self.enPause then
+            disque.Rotation = (disque.Rotation + (dt or 0.016) * 90) % 360
         end
     end)
-    self.boutonJouer.TextColor3 = C.ebene
 
-    local centre = { TextXAlignment = Enum.TextXAlignment.Center }
-    self.tempsA = texte(fen, 334, 452, 36, 18, "0:00", 11, C.gris, F_TEXTE, centre)
-    self.tempsB = texte(fen, 694, 452, 36, 18, "0:00", 11, C.gris, F_TEXTE, centre)
-    local prise = bouton(fen, 376, 449, 312, 24, "", 1, C.fond)
+    self.nomLecture = texte(lecteur, 16, 188, 238, 40, "", 15, C.ivoire, F_TITRE,
+        { TextXAlignment = Enum.TextXAlignment.Center, TextWrapped = true })
+    self.etatLecture = texte(lecteur, 16, 230, 238, 18, "", 11, C.gris, F_TEXTE, centre)
+
+    local prise = bouton(lecteur, 20, 256, 230, 24, "", 1, C.fond)
     prise.BackgroundTransparency = 1
-    local rail = cadre(prise, 0, 10, 312, 4, C.trait)
+    local rail = cadre(prise, 0, 10, 230, 4, C.trait)
     self.remplissage = cadre(rail, 0, 0, 0, 4, C.laiton)
+    self.tempsA = texte(lecteur, 20, 280, 60, 16, "0:00", 11, C.gris)
+    self.tempsB = texte(lecteur, 190, 280, 60, 16, "0:00", 11, C.gris, F_TEXTE,
+        { TextXAlignment = Enum.TextXAlignment.Right })
     local glisse, fraction = false, 0
     local function viser(x)
         fraction = (x - prise.AbsolutePosition.X) / math.max(prise.AbsoluteSize.X, 1)
@@ -1394,24 +1560,38 @@ function ZNRXHB:_construire()
         end
     end)
 
-    bouton(fen, 744, 447, 28, 28, "−", 16, C.survol, function()
+    self.boutonPause = bouton(lecteur, 62, 318, 40, 40, "II", 13, C.survol, function() self:PauseUmschalten() end)
+    self.boutonJouer = bouton(lecteur, 109, 312, 52, 52, "▶", 19, C.laiton, function()
+        if self.enLecture or self.charge then
+            self:Stopp()
+        elseif self.courant then
+            self:Abspielen(self.courant)
+        else
+            self:ZufallAbspielen()
+        end
+    end)
+    self.boutonJouer.TextColor3 = C.ebene
+    coin(self.boutonJouer, 26)
+    bouton(lecteur, 168, 318, 40, 40, "»", 20, C.survol, function() self:ZufallAbspielen() end)
+
+    bouton(lecteur, 70, 388, 30, 30, "−", 16, C.survol, function()
         self:TempoSetzen(self.courant and self:_tempoDe(self.courant) - 5)
     end)
-    self.champTempo = creer("TextBox", fen, {
-        Position = UDim2.new(0, 776, 0, 447), Size = UDim2.new(0, 46, 0, 28), BackgroundTransparency = 1,
-        Text = "-", TextColor3 = C.ivoire, TextSize = 14, Font = F_TITRE, ClearTextOnFocus = false,
+    self.champTempo = creer("TextBox", lecteur, {
+        Position = UDim2.new(0, 106, 0, 388), Size = UDim2.new(0, 56, 0, 30), BackgroundTransparency = 1,
+        Text = "-", TextColor3 = C.ivoire, TextSize = 17, Font = F_TITRE, ClearTextOnFocus = false,
     })
     self:_brancher(self.champTempo.FocusLost, function()
         self:TempoSetzen(self.champTempo.Text)
     end)
-    bouton(fen, 826, 447, 28, 28, "+", 16, C.survol, function()
+    bouton(lecteur, 168, 388, 30, 30, "+", 16, C.survol, function()
         self:TempoSetzen(self.courant and self:_tempoDe(self.courant) + 5)
     end)
-    texte(fen, 858, 447, 34, 28, "BPM", 10, C.gris)
+    texte(lecteur, 206, 388, 40, 30, "BPM", 10, C.gris)
 
     -- Clavier : les touches jouées s'allument
-    local clavier = cadre(fen, 0, 488, 900, 72, C.ebene)
-    local largeur = 868 / #BLANCHES
+    local clavier = cadre(fen, 0, 488, 960, 72, C.ebene)
+    local largeur = 928 / #BLANCHES
     self.piano = {}
     for i = 1, #BLANCHES do
         local t = cadre(clavier, 16 + (i - 1) * largeur, 6, largeur - 2, 60, C.ivoire)
@@ -1432,23 +1612,24 @@ function ZNRXHB:_construire()
     end
 
     self:_panneauExercice()
+    self:_panneauParametres()
 
     -- Message temporaire
-    self.avis = cadre(fen, 600, 386, 288, 34, C.survol, { Visible = false, ZIndex = 5 })
+    self.avis = cadre(fen, 390, 444, 288, 34, C.survol, { Visible = false, ZIndex = 5 })
     coin(self.avis)
     self.avisTrait = cadre(self.avis, 8, 9, 3, 16, C.laiton)
     self.avisTexte = texte(self.avis, 20, 0, 260, 34, "", 12, C.ivoire, F_FORT)
 
     -- Bouton pour rouvrir
-    self.mini = bouton(self.ecran, 12, 0, 46, 46, "", 1, C.panneau, function()
+    self.mini = bouton(self.ecran, 12, 0, 56, 56, "", 1, C.panneau, function()
         if not self.miniDeplace then
             self:Anzeigen()
         end
     end)
-    self.mini.Position = UDim2.new(0, 12, 0.5, -23)
+    self.mini.Position = UDim2.new(0, 12, 0.5, -28)
     self.mini.Visible = false
     creer("UIStroke", self.mini, { Color = C.trait, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
-    icone(self.mini, 9, 9, 28)
+    icone(self.mini, 0, 0, 56)
     local origine
     self:_brancher(self.mini.InputBegan, function(input)
         if estPointeur(input) then
@@ -1477,21 +1658,21 @@ end
 
 function ZNRXHB:_panneauExercice()
     local centre = { TextXAlignment = Enum.TextXAlignment.Center }
-    local p = cadre(self.fenetre, 181, 49, 719, 381, C.fond, { Visible = false, Active = true, ZIndex = 4 })
+    local p = cadre(self.fenetre, 180, 49, 510, 439, C.fond, { Visible = false, Active = true, ZIndex = 4 })
     self.panneau = p
-    self.titreExercice = texte(p, 20, 14, 400, 24, "", 16, C.ivoire, F_TITRE)
-    self.scoreBien = texte(p, 450, 14, 120, 24, "", 13, C.vert, F_FORT, { TextXAlignment = Enum.TextXAlignment.Right })
-    self.scoreErreur = texte(p, 580, 14, 120, 24, "", 13, C.rouge, F_FORT, { TextXAlignment = Enum.TextXAlignment.Right })
-    self.consigne = texte(p, 20, 80, 680, 24, "", 15, C.gris, F_FORT, centre)
-    self.cases = cadre(p, 20, 120, 680, 74)
-    self.retour = texte(p, 20, 210, 680, 30, "", 20, C.vert, F_TITRE, centre)
-    self.ensuite = texte(p, 20, 260, 680, 24, "", 13, C.gris, F_TEXTE, centre)
-    bouton(p, 225, 320, 130, 32, TXT.skip, 12, C.survol, function()
+    self.titreExercice = texte(p, 20, 14, 250, 24, "", 16, C.ivoire, F_TITRE)
+    self.scoreBien = texte(p, 270, 14, 100, 24, "", 13, C.vert, F_FORT, { TextXAlignment = Enum.TextXAlignment.Right })
+    self.scoreErreur = texte(p, 380, 14, 110, 24, "", 13, C.rouge, F_FORT, { TextXAlignment = Enum.TextXAlignment.Right })
+    self.consigne = texte(p, 20, 80, 470, 24, "", 15, C.gris, F_FORT, centre)
+    self.cases = cadre(p, 20, 120, 470, 74)
+    self.retour = texte(p, 20, 210, 470, 30, "", 20, C.vert, F_TITRE, centre)
+    self.ensuite = texte(p, 20, 250, 470, 48, "", 13, C.gris, F_TEXTE, { TextXAlignment = Enum.TextXAlignment.Center, TextWrapped = true })
+    bouton(p, 120, 320, 130, 32, TXT.skip, 12, C.survol, function()
         if self.groupes and self.groupes[self.iGroupe] then
             self:_allerGroupe(self.iGroupe + 1)
         end
     end)
-    bouton(p, 365, 320, 130, 32, TXT.restart, 12, C.survol, function()
+    bouton(p, 260, 320, 130, 32, TXT.restart, 12, C.survol, function()
         if self.groupes then
             self.bien, self.erreurs, self.retour.Text = 0, 0, ""
             self:_allerGroupe(1)
@@ -1522,7 +1703,8 @@ function ZNRXHB:Neu(reglages)
         base = tostring(reglages.BasisUrl or ""),
         fichierFav = reglages.FavoritenDatei or "ZNRXHB_fav.txt",
         favoris = {}, playlist = {}, tempos = {}, cache = {}, enfoncees = {}, connexions = {},
-        nav = {}, lignes = {}, resultats = {},
+        nav = {}, lignes = {}, resultats = {}, sonsSuivis = {}, groupesSon = {},
+        options = { muteAll = false, muteOthers = false, showStats = true },
         vue = "all", mode = "auto", filtre = "", essai = 0, tempo = 120, position = 0,
     }, ZNRXHB)
     if app.base ~= "" and app.base:sub(-1) ~= "/" then
@@ -1560,6 +1742,8 @@ function ZNRXHB:Zerstoeren()
         return
     end
     self:_interrompre()
+    self.options.muteAll, self.options.muteOthers = false, false
+    self:_appliquerSons()
     self.mort = true
     for _, c in ipairs(self.connexions) do
         c:Disconnect()
