@@ -10,7 +10,7 @@ local SOURCE_CATALOGUE = "ZNRXHB_A1.lua"
 local ZNRXHB = {}
 ZNRXHB.__index = ZNRXHB
 ZNRXHB.Name = "ZNRXHB"
-ZNRXHB.Version = "A2"
+ZNRXHB.Version = "A1"
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
